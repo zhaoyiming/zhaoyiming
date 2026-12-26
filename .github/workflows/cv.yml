@@ -1,0 +1,21 @@
+name: Bilingual CV build
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install XeLaTeX and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends latexmk texlive-xetex texlive-lang-chinese texlive-fonts-extra tex-gyre
+      - name: Compile both documents
+        run: |
+          latexmk -halt-on-error -interaction=nonstopmode -xelatex -jobname=cv-en main.tex
+          latexmk -halt-on-error -interaction=nonstopmode -xelatex -jobname=cv-zh main_zh.tex
+          test -s cv-en.pdf && test -s cv-zh.pdf
