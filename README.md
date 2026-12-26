@@ -6,18 +6,6 @@ My research focuses on aerial vision-and-language navigation, radar–camera fus
 
 **[Academic homepage](https://zhaoyiming.github.io/research-cv/)** · **[中文主页](https://zhaoyiming.github.io/research-cv/zh.html)** · [English CV](https://zhaoyiming.github.io/research-cv/Yiming_Zhao_CV_EN.pdf) · [中文简历](https://zhaoyiming.github.io/research-cv/赵一鸣_CV_CN.pdf) · [Google Scholar](https://scholar.google.com/citations?user=BeujiMAAAAAJ) · [Email](mailto:yzhao517@connect.hkust-gz.edu.cn)
 
-### Education and experience
-
-| Period | Institution | Role |
-| :--- | :--- | :--- |
-| 2024 – present | HKUST (Guangzhou) | PhD student in Internet of Things |
-| 2022 – 2024 | NIO | Speech algorithms |
-| 2021 | Tencent AI Lab | Speech algorithm intern |
-| 2020 – 2023 | Nanjing University of Aeronautics and Astronautics | Master’s in Software Engineering |
-| 2016 – 2020 | Henan University | Bachelor’s in Network Engineering |
-
-**Academic service** · Reviewer for ICRA 2027
-
 ### Recent papers
 
 - **Oct 2026** · [LightVLN](https://arxiv.org/abs/2610.05024) · Preprint, submitted to ICRA 2027
