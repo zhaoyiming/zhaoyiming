@@ -1,28 +1,40 @@
-# Yiming Zhao · Research CV
+<a href="https://zhaoyiming.github.io/research-cv/"><img align="right" src="assets/campus.png" width="29%" alt="LightVLN campus reconstruction"></a>
 
-**English** · [简体中文](README_zh.md)
+# Yiming Zhao · 赵一鸣
 
-[English PDF](Yiming_Zhao_CV_EN.pdf)　·　[中文 PDF](赵一鸣_CV_CN.pdf)　·　[English TeX](main.tex)　·　[中文 TeX](main_zh.tex)
+PhD student in Internet of Things at the Hong Kong University of Science and Technology (Guangzhou).
 
-Academic CVs covering aerial navigation, radar–camera fusion and acoustic sensing. Both editions preserve the original paper titles, author order and corresponding-author markers.
+I study how drones follow language instructions and how ground sensors detect aircraft and assess flight risk.
 
-## Build with XeLaTeX
+**[Academic homepage](https://zhaoyiming.github.io/research-cv/)**　·　[中文主页](https://zhaoyiming.github.io/research-cv/zh.html)　·　[English CV](Yiming_Zhao_CV_EN.pdf)　·　[中文简历](赵一鸣_CV_CN.pdf)
 
-Use TeX Live with TeX Gyre and Fandol fonts.
+<br clear="right">
+
+## Selected research
+
+[**LightVLN**](https://zhaoyiming.github.io/research-cv/#navigation)　Onboard navigation from language instructions<br>
+[Preprint](https://arxiv.org/abs/2610.05024) · [Code](https://github.com/zhaoyiming/LightVLN) · [Flight demo](https://zhaoyiming.github.io/research-cv/assets/lightvln.mp4)
+
+[**SRCF-UAV**](https://zhaoyiming.github.io/research-cv/#fusion)　Sparse radar-camera fusion for 3D detection<br>
+[ICRA 2026](https://doi.org/10.1109/ICRA57385.2026.11696672) · [Code and weights](https://github.com/zhaoyiming/SRCF-UAV) · [Dataset](https://huggingface.co/datasets/mingmingmo/SRCF-UAV)
+
+[**SQRCF-UAV**](https://zhaoyiming.github.io/research-cv/#stream)　Streaming 3D detection from sequential sensor observations
+
+[**H²MAR**](https://zhaoyiming.github.io/research-cv/#risk)　UAV risk assessment and early warning
+
+[Publications and manuscripts](https://zhaoyiming.github.io/research-cv/#publications)　·　[Google Scholar](https://scholar.google.com/citations?user=BeujiMAAAAAJ)　·　[Email](mailto:yzhao517@connect.hkust-gz.edu.cn)　·　[中文说明](README_zh.md)
+
+<details>
+<summary>Build the CVs and website</summary>
+
+Use XeLaTeX with TeX Live, Libertinus Serif, TeX Gyre Heros and Fandol fonts. Both editions share `design.tex` and `papers.tex`. In Overleaf, upload the four TeX files and choose `main.tex` or `main_zh.tex` as the main document.
 
 ```sh
 latexmk -xelatex -jobname=Yiming_Zhao_CV_EN main.tex
 latexmk -xelatex -jobname=赵一鸣_CV_CN main_zh.tex
+python3 build_site.py
 ```
 
-Or run `xelatex -interaction=nonstopmode -halt-on-error` twice with the desired `.tex` file.
+The Python script generates both static pages from the paper list and bilingual website copy. The website uses the local assets and two PDFs. Inter and Newsreader are distributed under the SIL Open Font License in `assets/`.
 
-## Overleaf
-
-Upload the project ZIP to Overleaf, choose **XeLaTeX**, and set `main.tex` (English) or `main_zh.tex` (中文) as the main document. The source is self-contained and uses fonts included in TeX Live.
-
-## Content
-
-Content is adapted from Yiming Zhao's resume dated September 16, 2026. Author order, corresponding-author markers, source entry dates, and accepted/submitted distinctions are preserved. Venue rankings and impact factors are omitted. The LightVLN research entry was updated on September 18, 2026 from the latest author-provided manuscript, including model size, benchmark results, and hardware-in-the-loop inference rates. Other quantitative results and publication statuses reflect the supplied resume. These claims have not been independently revalidated.
-
-The public CV includes professional email and GitHub contact details. Personal telephone, birth date, and WeChat ID are omitted. Empty template sections are removed. The source template and original resume are not redistributed in this repository.
+</details>

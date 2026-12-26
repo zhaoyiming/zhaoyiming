@@ -1,0 +1,63 @@
+% Shared design for the English and Chinese CVs. XeLaTeX / TeX Live.
+\usepackage[a4paper,left=18mm,right=18mm,top=15.5mm,bottom=18.5mm,footskip=10mm]{geometry}
+\usepackage{fix-cm,fontspec,xeCJK,xcolor,fancyhdr,hyperref}
+\setmainfont{LibertinusSerif-Regular.otf}[BoldFont=LibertinusSerif-Bold.otf,ItalicFont=LibertinusSerif-Italic.otf,BoldItalicFont=LibertinusSerif-BoldItalic.otf]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf,ItalicFont=texgyreheros-italic.otf,BoldItalicFont=texgyreheros-bolditalic.otf]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\definecolor{navy}{HTML}{1B2123}
+\definecolor{ink}{HTML}{282C2F}
+\definecolor{blue}{HTML}{235F62}
+\definecolor{muted}{HTML}{505B60}
+\definecolor{rulecolor}{HTML}{B6BDBB}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue,pdfauthor={Yiming Zhao},pdftitle={\docname}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1.5em}
+\hyphenpenalty=4800
+\exhyphenpenalty=4800
+\raggedbottom
+\newcommand{\sml}{\sffamily\fontsize{9.1}{12.4}\selectfont}
+\newcommand{\site}{https://zhaoyiming.github.io/research-cv/}
+\newcommand{\scholar}{https://scholar.google.com/citations?user=BeujiMAAAAAJ}
+\newcommand{\mail}{yzhao517@connect.hkust-gz.edu.cn}
+\newcommand{\personal}{zym736531683@gmail.com}
+\newcommand{\github}{https://github.com/zhaoyiming}
+\newcommand{\ghdata}{https://huggingface.co/datasets/mingmingmo/SRCF-UAV}
+\newcommand{\lvsite}{https://lightvln-aerial-navigation.warmgame4.chatgpt.site/}
+\newcommand{\sep}{\hspace{6pt}{\color{rulecolor}\textbar}\hspace{6pt}}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\footrule}{\color{rulecolor}\hrule width\headwidth height0.4pt\vskip4pt}
+\fancyfoot[L]{{\sml\color{muted}\footername}}
+\fancyfoot[R]{{\sml\color{muted}\thepage\, /\, 2}}
+\AtBeginDocument{\color{ink}\fontsize{11}{14.5}\selectfont}
+
+\newcommand{\hero}[5]{%
+  {\fontsize{31}{35}\selectfont\color{navy}#1\hspace{12pt}{\fontsize{14}{19}\selectfont\color{muted}#2}\hfill{\sml #5}\par}
+  \vspace{5pt}{\fontsize{11.5}{14}\selectfont #3\par}
+  \vspace{2pt}{\fontsize{10.8}{14}\selectfont\color{muted}#4\par}
+  \vspace{5pt}{\sml\href{mailto:\mail}{\mail}\sep\href{mailto:\personal}{\personal}\hfill
+     \href{\scholar}{Google Scholar}\sep\href{\github}{GitHub}\par}}
+\newcommand{\sect}[1]{%
+  \par\addvspace{12pt}{\fontsize{15}{18}\selectfont\bfseries\color{navy}#1\par}%
+  \nobreak\vspace{2pt}{\color{rulecolor}\hrule height .45pt}\nobreak\vspace{6pt}}
+\newcommand{\rec}[3]{%
+  \par\addvspace{5pt}{\bfseries\color{navy}#1\hfill{\sml\mdseries\color{muted}#2}\par}
+  \nobreak{\fontsize{10.6}{13.2}\selectfont #3\par}}
+\newcommand{\lineitem}[2]{\par #1\hfill{\sml\color{muted}#2}\par}
+\newcommand{\work}[3]{\par\addvspace{9pt}{\bfseries\color{navy}\fontsize{11.8}{14}\selectfont
+  #1\hfill{\sml\mdseries\color{muted}#2}\par}
+  \nobreak\vspace{2pt}#3\par}
+\newcommand{\me}{\textbf{Yiming Zhao}}
+\newcommand{\paper}[5]{%
+  \par\addvspace{6.5pt}\begingroup
+  \raggedright\leftskip=.078\linewidth\fontsize{10.45}{13.1}\selectfont
+  \noindent\llap{\makebox[.078\linewidth][l]{{\sml\color{muted}#1}}}%
+  {\bfseries\color{navy}#4}\par
+  {\fontsize{10.3}{12.5}\selectfont #5\par}
+  {\fontsize{10.3}{12.5}\selectfont\itshape\color{muted}%
+   \if\relax\detokenize{#3}\relax #2\else\href{#3}{#2}\fi\par}\endgroup}
+\newcommand{\skill}[2]{\par\addvspace{2pt}\noindent\makebox[0.208\linewidth][l]{{\bfseries\color{navy}#1}}\parbox[t]{0.792\linewidth}{\raggedright #2}\par}
+\newcommand{\links}[1]{{\sml #1}}
+\newcommand{\mar}{H\textsuperscript{2}MAR}

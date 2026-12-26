@@ -1,28 +1,40 @@
-# 赵一鸣 · 科研简历
+<a href="https://zhaoyiming.github.io/research-cv/zh.html"><img align="right" src="assets/campus.png" width="29%" alt="LightVLN 三维校园重建模型"></a>
 
-[English](README.md) · **简体中文**
+# 赵一鸣 · Yiming Zhao
 
-[English PDF](Yiming_Zhao_CV_EN.pdf)　·　[中文 PDF](赵一鸣_CV_CN.pdf)　·　[English TeX](main.tex)　·　[中文 TeX](main_zh.tex)
+香港科技大学（广州）物联网学域博士研究生。
 
-中英文科研简历涵盖空中视觉语言导航、雷达与相机融合和声学感知。两版均保留论文原题、作者顺序和通讯作者标记。
+我研究无人机如何理解语言指令并自主导航，也关注如何融合雷达与相机观测，发现无人机并评估飞行风险。
 
-## 用 XeLaTeX 编译
+**[中文科研主页](https://zhaoyiming.github.io/research-cv/zh.html)**　·　[English](https://zhaoyiming.github.io/research-cv/)　·　[中文简历](赵一鸣_CV_CN.pdf)　·　[English CV](Yiming_Zhao_CV_EN.pdf)
 
-使用包含 TeX Gyre 和 Fandol 字体的 TeX Live。
+<br clear="right">
+
+## 代表性研究
+
+[**LightVLN**](https://zhaoyiming.github.io/research-cv/zh.html#navigation)　机载视觉语言导航<br>
+[预印本](https://arxiv.org/abs/2610.05024) · [代码](https://github.com/zhaoyiming/LightVLN) · [飞行演示](https://zhaoyiming.github.io/research-cv/assets/lightvln.mp4)
+
+[**SRCF-UAV**](https://zhaoyiming.github.io/research-cv/zh.html#fusion)　稀疏雷达与相机融合三维检测<br>
+[ICRA 2026 论文](https://doi.org/10.1109/ICRA57385.2026.11696672) · [代码与权重](https://github.com/zhaoyiming/SRCF-UAV) · [数据集](https://huggingface.co/datasets/mingmingmo/SRCF-UAV)
+
+[**SQRCF-UAV**](https://zhaoyiming.github.io/research-cv/zh.html#stream)　流式无人机三维检测
+
+[**H²MAR**](https://zhaoyiming.github.io/research-cv/zh.html#risk)　无人机风险评估与预警
+
+[论文与稿件](https://zhaoyiming.github.io/research-cv/zh.html#publications)　·　[Google Scholar](https://scholar.google.com/citations?user=BeujiMAAAAAJ)　·　[邮箱](mailto:yzhao517@connect.hkust-gz.edu.cn)　·　[English README](README.md)
+
+<details>
+<summary>编译简历与生成网页</summary>
+
+使用 XeLaTeX，所需的 Libertinus Serif、TeX Gyre Heros 和 Fandol 均随 TeX Live 提供。两份简历共用 `design.tex` 和 `papers.tex`。在 Overleaf 中上传四个 TeX 文件，选择 `main_zh.tex` 或 `main.tex` 为主文件。
 
 ```sh
-latexmk -xelatex -jobname=Yiming_Zhao_CV_EN main.tex
 latexmk -xelatex -jobname=赵一鸣_CV_CN main_zh.tex
+latexmk -xelatex -jobname=Yiming_Zhao_CV_EN main.tex
+python3 build_site.py
 ```
 
-也可以选定相应的 TeX 文件，连续运行两次 `xelatex -interaction=nonstopmode -halt-on-error`。
+脚本从论文清单和双语网页文案生成静态网页。网页使用仓库内的图片、视频和两份 PDF。Inter 与 Newsreader 字体的许可文件位于 `assets/` 目录。
 
-## Overleaf
-
-上传项目 ZIP，选择 XeLaTeX 编译器，将英文 `main.tex` 或中文 `main_zh.tex` 设为主文件。源码使用 TeX Live 自带字体。
-
-## 内容范围
-
-简历基于 2026 年 9 月 16 日的原稿。日期及录用、投稿状态按原稿保留，不列期刊排名和影响因子。LightVLN 条目于 9 月 18 日依据当时稿件更新了模型规模、基准结果和硬件在环推理速率。其他数值与论文状态来自原稿，未单独复核。
-
-公开版保留工作邮箱和 GitHub，省略私人电话、生日、微信和空白章节。此处不分发原始模板和原简历。
+</details>
