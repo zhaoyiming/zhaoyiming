@@ -27,7 +27,7 @@ function languageTarget(section) {
     const rect = el.getBoundingClientRect();
     return rect.bottom > 100 && rect.top < innerHeight;
   };
-  if (anchored?.matches(".theme h3, .setup") && inView(anchored)) return location.hash;
+  if (anchored?.matches(".project-heading, .theme h3, .setup, #multi-agent, #multi-agent-platform") && inView(anchored)) return location.hash;
   const visible = all(".project").filter(inView);
   const project = visible.find(el => el.contains(anchored)) ||
                   visible.find(el => el.getBoundingClientRect().top < 160 && el.getBoundingClientRect().bottom > 220);
@@ -48,11 +48,11 @@ function setFigureZoom(zoomed) {
 figureZoom.onclick = figureScroll.querySelector("img").onclick = () => {
   setFigureZoom(!figureScroll.classList.contains("zoomed"));
 };
-for (const link of all(".paper-figure, .platform-shot")) link.onclick = event => {
+for (const link of all(".paper-figure, .platform-shot, .diagram")) link.onclick = event => {
   if (!figureView.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
   const title = link.dataset.title || link.querySelector(".figure-caption span").textContent;
-  const description = link.querySelector("img").alt;
+  const description = link.dataset.description || link.querySelector("img").alt;
   $("#figure-title").textContent = title;
   figureView.querySelector("p").textContent = description;
   figureView.querySelector("a").href = link.href;

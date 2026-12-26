@@ -1,4 +1,5 @@
 """Build the two static homepages from the shared paper list. No dependencies."""
+from hashlib import sha256
 from html import escape
 from pathlib import Path
 import re
@@ -23,6 +24,10 @@ assert len(papers) == 7
 
 def link(url,name):
     return f'<a href="{url}">{name}</a>'
+
+def asset_url(path):
+    version = sha256((root / path).read_bytes()).hexdigest()[:10]
+    return f'{path}?v={version}'
 
 def build(zh):
     def t(en,cn): return cn if zh else en
@@ -54,7 +59,7 @@ def build(zh):
     download=t('Download CV','下载简历')
     navcv=f'<a class="download" href="{pdfs[zh]}" download>{download} <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 14v3h14v-3" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></a>'
     groups = [
-      ('low-altitude', [
+      ('low-altitude', t('Low-altitude perception and early warning','低空感知与风险预警'), [
         ('SRCF-UAV','fusion',t('3D UAV detection','无人机三维检测'),
          t('For Phase I of HKUST(GZ)’s low-altitude economy project with Asmote, I combined radar returns and image features to locate UAVs in 3D.',
            '在香港科技大学（广州）与智慧尘埃（Asmote）合作的低空经济项目一期中，我融合雷达回波与图像特征，实现无人机三维定位。'),
@@ -67,29 +72,22 @@ def build(zh):
          [('88.44%',t('Offline mAP','离线 mAP')),('95 ms',t('Mean system latency','平均系统延迟'))],
          [('#sqrcf-paper',t('Submitted manuscript','在投稿件'))]),
         ('H²MAR','risk',t('Flight risk assessment','飞行风险评估'),
-         t('I combine motion analysis with a language model that checks flight permissions and mission constraints to decide whether a trajectory warrants an alert.',
-           '我用快速模型逐帧分析飞行行为，再由大语言模型结合飞行授权与任务要求复核风险等级，判断是否需要预警。'),
+         t('H²MAR uses multi-agent reasoning to assess flight risk. Agents estimate risk from UAV motion while a language model checks flight permissions and route constraints.',
+           'H²MAR 通过多智能体推理评估飞行风险。多个智能体根据目标运动判断飞行行为和初始风险，大语言模型则结合飞行授权和航线限制异步复核。'),
          [('8,921',t('Annotated decisions','标注决策')),('86.92%',t('Offline macro-F1 (4B)','离线宏平均 F1（4B）'))],
          [('#contact',t('Discuss this work','交流在研工作'))])
       ]),
-      ('embodied-ai', [
+      ('embodied-ai', t('Embodied AI and aerial navigation','具身智能与无人机导航'), [
         ('LightVLN','navigation',t('Onboard vision-and-language navigation','机载视觉语言导航'),
          t('LightVLN follows flight instructions using a compact visual memory. It stores each past frame in one token and compresses the current view from 256 tokens to 32.',
            'LightVLN 用紧凑的视觉记忆执行自然语言飞行指令。每帧历史画面只保留一个词元，当前视图从 256 个词元压缩到 32 个。'),
          [('11.13 Hz',t('Closed-loop decision rate','闭环决策频率')),('36.14%',t('OpenFly unseen success rate','OpenFly 未见场景成功率'))],
          [(papers[5][2],'arXiv'),(github+'/LightVLN',t('Code','代码')),(demo,t('Project','项目主页')),(demo+'#onboard',t('Onboard setup','机载平台'))]),
-      ]),
-      ('llm', [
         ('RUA','rua',t('Navigation decisions for UAVs','无人机导航决策'),
          t('I use RUA to match each part of a flight instruction to the drone’s camera view and past actions. My focus is on timing the turn at a landmark and slowing down early enough to stop at the destination.',
            '我用 RUA 技术将分段飞行指令与机载画面、历史动作对齐，研究无人机如何在经过地标时准确转向，并在接近目标时及时减速，避免飞过终点。'),
          [(t('Turning','转向'),t('When to change course','判断转弯时机')),(t('Stopping','停止'),t('When to slow down','判断减速时机'))],
-         []),
-        (t('Multi-agent reasoning','多智能体推理'),'multi-agent',t('H²MAR for UAV alerts','H²MAR 无人机预警'),
-         t('In H²MAR, six agents extract cues such as distance and closing speed from 3D detections. Two agents use these cues to classify flight behavior and estimate the initial risk.',
-           '在 H²MAR 中，六个感知智能体从三维检测结果中提取距离、接近速度等线索。两个推理智能体利用这些线索，分别判断飞行行为和初始风险。'),
-         [(t('Motion','运动'),t('Estimate initial risk','估计初始风险')),(t('Context','情境'),t('Review flight constraints','复核飞行约束'))],
-         [('#risk-platform',t('View the alert platform','查看预警平台'))])
+         [])
       ])
     ]
     # The RUA card illustrates the navigation task with a route from our LightVLN paper.
@@ -104,10 +102,16 @@ def build(zh):
                        t('LightVLN architecture and hardware-in-the-loop evaluation', '轻量导航模型与硬件在环闭环评测')),
         'rua': ('lightvln-route', 'LightVLN', 5,
                 t('Navigation example from LightVLN, from the library to the sports field', 'LightVLN 校园导航示例，从图书馆飞向运动场')),
-        'multi-agent': ('h2mar-agents', 'H²MAR', 2,
-                        t('H²MAR agents assess motion and use a language model to review risk in context',
-                          'H²MAR 多智能体推理框架，结合飞行行为分析与大语言模型的情境复核')),
     }
+    # Both diagrams belong to the same H²MAR project as the monitoring platform.
+    risk_diagrams = [
+        ('figures/h2mar-agents.png', 2, t('Multi-agent framework','多智能体框架'),
+         t('Six agents extract motion cues from 3D detections. Two more classify flight behavior and estimate risk. A language model reviews the result in context.',
+           '六个感知智能体从三维检测结果中提取运动线索，两个推理智能体分别判断飞行行为和初始风险，再由大语言模型结合飞行条件复核。')),
+        ('platforms/h2mar-timeline.png', 4, t('Processing timeline','处理时序'),
+         t('Detection and motion analysis continue while the language model reviews the first frame.',
+           '大语言模型复核首帧风险时，检测与运动分析仍在继续。')),
+    ]
     platforms = {
         'fusion': (
             t('Synchronized data collection','多传感器同步采集平台'),
@@ -140,20 +144,23 @@ def build(zh):
             [('rua-000.jpg',t('Street level','街面'),t('The first view along the street during a simulated flight','仿真起始视角，街道与路旁建筑')),
              ('rua-012.jpg',t('Above the roofs','楼顶上方'),t('The view over the roofs during the same flight','同一航线爬升后的城市天际线')),
              ('rua-027.jpg',t('Descent','下降后'),t('Near a building after the drone descends','同一航线下降后靠近建筑外墙的画面'))]),
-        'multi-agent': (
-            t('Asynchronous risk assessment','异步风险复核'),
-            t('A language agent checks recent events, flight permissions and route constraints while the other agents process new frames. The same trajectory can warrant a different alert if clearance changes.',
-              '大语言模型结合近期事件、飞行授权和航线限制复核风险。其间，其他智能体继续处理新画面。即使轨迹相同，授权变化也可能改变预警等级。'),
-            [('h2mar-timeline.png',t('H²MAR · Fig. 4 · Processing six frames','H²MAR · 图 4 · 连续六帧的处理时序'),
-              t('Detection and motion analysis continue while the language agent reviews the first frame',
-                '语言智能体复核首帧风险时，检测与运动分析仍在继续'))]),
     }
     sections = []
-    for area_id, projects in groups:
+    for area_id, group_title, projects in groups:
         panels = []
         for project,art,headline,desc,metrics,urls in projects:
             facts=''.join(f'<div><dt>{caption}</dt><dd>{val}</dd></div>' for val,caption in metrics)
             actions=''.join(link(u,n) for u,n in urls)
+            heading_id = resource_id = ''
+            if art=='risk':
+                # Preserve the anchors in previously downloaded CVs.
+                heading_id = ' id="multi-agent"'
+                resource_id = ' id="multi-agent-platform"'
+                actions = ''.join(
+                    f'<a class="diagram" href="assets/{path}" aria-haspopup="dialog" '
+                    f'data-title="{project} · {t("Fig.","图")} {num} · {label}" '
+                    f'data-description="{escape(description)}">{label}</a>'
+                    for path,num,label,description in risk_diagrams) + actions
             if art=='navigation':
                 actions+=video
             filename,source,number,alt=figures[art]
@@ -167,7 +174,7 @@ def build(zh):
                 f'data-title="{project} · {label}"><img loading="lazy" decoding="async" '
                 f'src="assets/platforms/{file}" alt="{description}"><span>{label}</span></a>'
                 for file,label,description in photos)
-            resources=f'<div class="links">{actions}</div>' if actions else ''
+            resources=f'<div class="links"{resource_id}>{actions}</div>' if actions else ''
             panels.append(f'''<article class="project" id="{art}">
           <div class="figure">
             <a class="paper-figure" href="{src}" aria-haspopup="dialog">
@@ -176,14 +183,12 @@ def build(zh):
             </a>
             <dl>{facts}</dl>
           </div>
-          <div class="project-details">
-            <h4>{project} <span>{headline}</span></h4><p>{desc}</p>
-            <div class="setup" id="{art}-platform"><h5>{platform}</h5><p>{setup}</p></div>
-            <div class="platform-gallery">{gallery}</div>
-          </div>{resources}
+          <h4{heading_id}>{project} <span>{headline}</span></h4><p>{desc}</p>
+          <div class="setup" id="{art}-platform"><h5>{platform}</h5><p>{setup}</p></div>
+          <div class="platform-gallery">{gallery}</div>{resources}
         </article>''')
         sections.append(f'''<div class="theme">
-        <h3 id="{area_id}">{interests[area_id][0]}</h3>
+        <h3 id="{area_id}">{group_title}</h3>
         <div class="projects">{"".join(panels)}</div>
       </div>''')
     entries=''
@@ -244,10 +249,10 @@ def build(zh):
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content="{bio}">
-<link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="assets/site.css">
+<link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="{asset_url('assets/site.css')}">
 <link rel="alternate" hreflang="en" href="{site}"><link rel="alternate" hreflang="zh-CN" href="{site}zh.html">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{bio} {availability}">
-<script defer src="assets/site.js"></script>
+<script defer src="{asset_url('assets/site.js')}"></script>
 </head>
 <body id="top">
 <header><div class="wrap"><a class="brand" href="#top" aria-label="{name}"><img src="assets/favicon.svg" width="27" height="27" alt=""><span>{t('Curriculum vitae','学术简历')}</span></a>
@@ -275,7 +280,10 @@ def build(zh):
  <small>* {t('Corresponding author','通讯作者')}</small>
 </div></section>
 <section id="research"><div class="wrap">
-  <h2>{t('Research projects and platforms','研究项目与实验平台')}</h2>
+  <div class="project-heading" id="llm">
+    <h2>{t('Research projects and platforms','研究项目与实验平台')}</h2>
+    <div class="links"><a href="#rua">RUA</a><a href="#multi-agent">H²MAR · {t('Multi-agent reasoning','多智能体推理')}</a></div>
+  </div>
   {''.join(sections)}
 </div></section>
 </main>

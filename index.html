@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Yiming Zhao · Academic CV</title><meta name="description" content="Embodied AI · Vision-and-language navigation, onboard inference, and onboard deployment. Low-altitude UAV intelligence · Radar–camera fusion, 3D UAV detection, and flight risk assessment. LLM · RUA and multi-agent reasoning.">
-<link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="assets/site.css">
+<link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="assets/site.css?v=d5436fd6f4">
 <link rel="alternate" hreflang="en" href="https://zhaoyiming.github.io/research-cv/"><link rel="alternate" hreflang="zh-CN" href="https://zhaoyiming.github.io/research-cv/zh.html">
 <meta property="og:title" content="Yiming Zhao · Academic CV"><meta property="og:description" content="Embodied AI · Vision-and-language navigation, onboard inference, and onboard deployment. Low-altitude UAV intelligence · Radar–camera fusion, 3D UAV detection, and flight risk assessment. LLM · RUA and multi-agent reasoning. I am seeking postdoctoral positions and research internships in UAV autonomy, embodied AI, and related areas.">
-<script defer src="assets/site.js"></script>
+<script defer src="assets/site.js?v=7e3b5555fc"></script>
 </head>
 <body id="top">
 <header><div class="wrap"><a class="brand" href="#top" aria-label="Yiming Zhao"><img src="assets/favicon.svg" width="27" height="27" alt=""><span>Curriculum vitae</span></a>
@@ -55,9 +55,12 @@
  <small>* Corresponding author</small>
 </div></section>
 <section id="research"><div class="wrap">
-  <h2>Research projects and platforms</h2>
+  <div class="project-heading" id="llm">
+    <h2>Research projects and platforms</h2>
+    <div class="links"><a href="#rua">RUA</a><a href="#multi-agent">H²MAR · Multi-agent reasoning</a></div>
+  </div>
   <div class="theme">
-        <h3 id="low-altitude">Low-altitude UAV intelligence</h3>
+        <h3 id="low-altitude">Low-altitude perception and early warning</h3>
         <div class="projects"><article class="project" id="fusion">
           <div class="figure">
             <a class="paper-figure" href="assets/figures/srcf-system.png" aria-haspopup="dialog">
@@ -66,11 +69,9 @@
             </a>
             <dl><div><dt>UAV instances</dt><dd>20,000+</dd></div><div><dt>Peak mAP (ICRA paper)</dt><dd>91.65%</dd></div></dl>
           </div>
-          <div class="project-details">
-            <h4>SRCF-UAV <span>3D UAV detection</span></h4><p>For Phase I of HKUST(GZ)’s low-altitude economy project with Asmote, I combined radar returns and image features to locate UAVs in 3D.</p>
-            <div class="setup" id="fusion-platform"><h5>Synchronized data collection</h5><p>A 60 GHz TI radar and Azure Kinect DK record the same flight. DJI D-RTK 3 provides a centimeter-level reference trajectory.</p></div>
-            <div class="platform-gallery"><a class="platform-shot" href="assets/platforms/srcf-field.webp" aria-haspopup="dialog" data-title="SRCF-UAV · Field setup"><img loading="lazy" decoding="async" src="assets/platforms/srcf-field.webp" alt="Radar, camera and RTK base station with synchronized observations"><span>Field setup</span></a><a class="platform-shot" href="assets/platforms/srcf-detections.webp" aria-haspopup="dialog" data-title="SRCF-UAV · Detections"><img loading="lazy" decoding="async" src="assets/platforms/srcf-detections.webp" alt="UAV detections in sunlight, overcast conditions and at night"><span>Detections</span></a></div>
-          </div><div class="links"><a href="https://doi.org/10.1109/ICRA57385.2026.11696672">Paper</a><a href="https://github.com/zhaoyiming/SRCF-UAV">Code</a><a href="https://huggingface.co/datasets/mingmingmo/SRCF-UAV">Dataset</a><a href="https://github.com/zhaoyiming/SRCF-UAV/releases/tag/r50-v2.0">Weights</a><a href="https://huggingface.co/datasets/mingmingmo/SRCF-UAV/resolve/main/SRCF-UAV-demo.zip?download=true">Interactive demo (ZIP)</a></div>
+          <h4>SRCF-UAV <span>3D UAV detection</span></h4><p>For Phase I of HKUST(GZ)’s low-altitude economy project with Asmote, I combined radar returns and image features to locate UAVs in 3D.</p>
+          <div class="setup" id="fusion-platform"><h5>Synchronized data collection</h5><p>A 60 GHz TI radar and Azure Kinect DK record the same flight. DJI D-RTK 3 provides a centimeter-level reference trajectory.</p></div>
+          <div class="platform-gallery"><a class="platform-shot" href="assets/platforms/srcf-field.webp" aria-haspopup="dialog" data-title="SRCF-UAV · Field setup"><img loading="lazy" decoding="async" src="assets/platforms/srcf-field.webp" alt="Radar, camera and RTK base station with synchronized observations"><span>Field setup</span></a><a class="platform-shot" href="assets/platforms/srcf-detections.webp" aria-haspopup="dialog" data-title="SRCF-UAV · Detections"><img loading="lazy" decoding="async" src="assets/platforms/srcf-detections.webp" alt="UAV detections in sunlight, overcast conditions and at night"><span>Detections</span></a></div><div class="links"><a href="https://doi.org/10.1109/ICRA57385.2026.11696672">Paper</a><a href="https://github.com/zhaoyiming/SRCF-UAV">Code</a><a href="https://huggingface.co/datasets/mingmingmo/SRCF-UAV">Dataset</a><a href="https://github.com/zhaoyiming/SRCF-UAV/releases/tag/r50-v2.0">Weights</a><a href="https://huggingface.co/datasets/mingmingmo/SRCF-UAV/resolve/main/SRCF-UAV-demo.zip?download=true">Interactive demo (ZIP)</a></div>
         </article><article class="project" id="stream">
           <div class="figure">
             <a class="paper-figure" href="assets/figures/sqrcf-system.png" aria-haspopup="dialog">
@@ -79,11 +80,9 @@
             </a>
             <dl><div><dt>Offline mAP</dt><dd>88.44%</dd></div><div><dt>Mean system latency</dt><dd>95 ms</dd></div></dl>
           </div>
-          <div class="project-details">
-            <h4>SQRCF-UAV <span>Streaming detection</span></h4><p>I pass object queries between successive radar and camera frames to update UAV positions and velocities as measurements arrive.</p>
-            <div class="setup" id="stream-platform"><h5>ROS 2 streaming prototype</h5><p>ROS 2 synchronizes radar and camera data. An RTX 4060 laptop runs inference and displays 3D detections and velocity estimates.</p></div>
-            <div class="platform-gallery"><a class="platform-shot" href="assets/platforms/sqrcf-field.webp" aria-haspopup="dialog" data-title="SQRCF-UAV · Hardware"><img loading="lazy" decoding="async" src="assets/platforms/sqrcf-field.webp" alt="Outdoor deployment with two UAVs and a laptop"><span>Hardware</span></a><a class="platform-shot" href="assets/platforms/sqrcf-ros.png" aria-haspopup="dialog" data-title="SQRCF-UAV · Live view"><img loading="lazy" decoding="async" src="assets/platforms/sqrcf-ros.png" alt="ROS 2 input streams, 3D estimates, camera overlay and bird’s-eye view"><span>Live view</span></a></div>
-          </div><div class="links"><a href="#sqrcf-paper">Submitted manuscript</a></div>
+          <h4>SQRCF-UAV <span>Streaming detection</span></h4><p>I pass object queries between successive radar and camera frames to update UAV positions and velocities as measurements arrive.</p>
+          <div class="setup" id="stream-platform"><h5>ROS 2 streaming prototype</h5><p>ROS 2 synchronizes radar and camera data. An RTX 4060 laptop runs inference and displays 3D detections and velocity estimates.</p></div>
+          <div class="platform-gallery"><a class="platform-shot" href="assets/platforms/sqrcf-field.webp" aria-haspopup="dialog" data-title="SQRCF-UAV · Hardware"><img loading="lazy" decoding="async" src="assets/platforms/sqrcf-field.webp" alt="Outdoor deployment with two UAVs and a laptop"><span>Hardware</span></a><a class="platform-shot" href="assets/platforms/sqrcf-ros.png" aria-haspopup="dialog" data-title="SQRCF-UAV · Live view"><img loading="lazy" decoding="async" src="assets/platforms/sqrcf-ros.png" alt="ROS 2 input streams, 3D estimates, camera overlay and bird’s-eye view"><span>Live view</span></a></div><div class="links"><a href="#sqrcf-paper">Submitted manuscript</a></div>
         </article><article class="project" id="risk">
           <div class="figure">
             <a class="paper-figure" href="assets/figures/h2mar-overview.png" aria-haspopup="dialog">
@@ -92,14 +91,12 @@
             </a>
             <dl><div><dt>Annotated decisions</dt><dd>8,921</dd></div><div><dt>Offline macro-F1 (4B)</dt><dd>86.92%</dd></div></dl>
           </div>
-          <div class="project-details">
-            <h4>H²MAR <span>Flight risk assessment</span></h4><p>I combine motion analysis with a language model that checks flight permissions and mission constraints to decide whether a trajectory warrants an alert.</p>
-            <div class="setup" id="risk-platform"><h5>Real-time monitoring and alerts</h5><p>On an RTX 4060 laptop, H²MAR-0.8B updates motion risk while a second process checks the flight context. The 4B score above is from offline tests.</p></div>
-            <div class="platform-gallery"><a class="platform-shot" href="assets/platforms/h2mar-field.webp" aria-haspopup="dialog" data-title="H²MAR · Monitoring station"><img loading="lazy" decoding="async" src="assets/platforms/h2mar-field.webp" alt="Field station with a radar, camera and inference laptop"><span>Monitoring station</span></a><a class="platform-shot" href="assets/platforms/h2mar-console.png" aria-haspopup="dialog" data-title="H²MAR · Alert console"><img loading="lazy" decoding="async" src="assets/platforms/h2mar-console.png" alt="Flight replay showing the aircraft track, protected zone, and two risk estimates"><span>Alert console</span></a></div>
-          </div><div class="links"><a href="#contact">Discuss this work</a></div>
+          <h4 id="multi-agent">H²MAR <span>Flight risk assessment</span></h4><p>H²MAR uses multi-agent reasoning to assess flight risk. Agents estimate risk from UAV motion while a language model checks flight permissions and route constraints.</p>
+          <div class="setup" id="risk-platform"><h5>Real-time monitoring and alerts</h5><p>On an RTX 4060 laptop, H²MAR-0.8B updates motion risk while a second process checks the flight context. The 4B score above is from offline tests.</p></div>
+          <div class="platform-gallery"><a class="platform-shot" href="assets/platforms/h2mar-field.webp" aria-haspopup="dialog" data-title="H²MAR · Monitoring station"><img loading="lazy" decoding="async" src="assets/platforms/h2mar-field.webp" alt="Field station with a radar, camera and inference laptop"><span>Monitoring station</span></a><a class="platform-shot" href="assets/platforms/h2mar-console.png" aria-haspopup="dialog" data-title="H²MAR · Alert console"><img loading="lazy" decoding="async" src="assets/platforms/h2mar-console.png" alt="Flight replay showing the aircraft track, protected zone, and two risk estimates"><span>Alert console</span></a></div><div class="links" id="multi-agent-platform"><a class="diagram" href="assets/figures/h2mar-agents.png" aria-haspopup="dialog" data-title="H²MAR · Fig. 2 · Multi-agent framework" data-description="Six agents extract motion cues from 3D detections. Two more classify flight behavior and estimate risk. A language model reviews the result in context.">Multi-agent framework</a><a class="diagram" href="assets/platforms/h2mar-timeline.png" aria-haspopup="dialog" data-title="H²MAR · Fig. 4 · Processing timeline" data-description="Detection and motion analysis continue while the language model reviews the first frame.">Processing timeline</a><a href="#contact">Discuss this work</a></div>
         </article></div>
       </div><div class="theme">
-        <h3 id="embodied-ai">Embodied AI</h3>
+        <h3 id="embodied-ai">Embodied AI and aerial navigation</h3>
         <div class="projects"><article class="project" id="navigation">
           <div class="figure">
             <a class="paper-figure" href="assets/figures/lightvln-overview.png" aria-haspopup="dialog">
@@ -108,15 +105,10 @@
             </a>
             <dl><div><dt>Closed-loop decision rate</dt><dd>11.13 Hz</dd></div><div><dt>OpenFly unseen success rate</dt><dd>36.14%</dd></div></dl>
           </div>
-          <div class="project-details">
-            <h4>LightVLN <span>Onboard vision-and-language navigation</span></h4><p>LightVLN follows flight instructions using a compact visual memory. It stores each past frame in one token and compresses the current view from 256 tokens to 32.</p>
-            <div class="setup" id="navigation-platform"><h5>Onboard hardware-in-the-loop platform</h5><p>A Jetson Orin NX on a stationary DJI M350 RTK runs the policy. AirSim executes its decisions in a reconstructed campus and returns the next camera view.</p></div>
-            <div class="platform-gallery"><a class="platform-shot" href="assets/platforms/lightvln-hardware.webp" aria-haspopup="dialog" data-title="LightVLN · Onboard hardware"><img loading="lazy" decoding="async" src="assets/platforms/lightvln-hardware.webp" alt="DJI M350 RTK, Jetson Orin NX and the host running the simulator"><span>Onboard hardware</span></a><a class="platform-shot" href="assets/platforms/lightvln-campus.webp" aria-haspopup="dialog" data-title="LightVLN · Campus simulation"><img loading="lazy" decoding="async" src="assets/platforms/lightvln-campus.webp" alt="An onboard view of the campus reconstructed in Unreal Engine"><span>Campus simulation</span></a></div>
-          </div><div class="links"><a href="https://arxiv.org/abs/2610.05024">arXiv</a><a href="https://github.com/zhaoyiming/LightVLN">Code</a><a href="https://lightvln-aerial-navigation.warmgame4.chatgpt.site/">Project</a><a href="https://lightvln-aerial-navigation.warmgame4.chatgpt.site/#onboard">Onboard setup</a><a class="play" href="assets/lightvln.mp4"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16"><path d="M3 1L15 8 3 15Z" fill="currentColor"/></svg>Navigation demo</a></div>
-        </article></div>
-      </div><div class="theme">
-        <h3 id="llm">LLM</h3>
-        <div class="projects"><article class="project" id="rua">
+          <h4>LightVLN <span>Onboard vision-and-language navigation</span></h4><p>LightVLN follows flight instructions using a compact visual memory. It stores each past frame in one token and compresses the current view from 256 tokens to 32.</p>
+          <div class="setup" id="navigation-platform"><h5>Onboard hardware-in-the-loop platform</h5><p>A Jetson Orin NX on a stationary DJI M350 RTK runs the policy. AirSim executes its decisions in a reconstructed campus and returns the next camera view.</p></div>
+          <div class="platform-gallery"><a class="platform-shot" href="assets/platforms/lightvln-hardware.webp" aria-haspopup="dialog" data-title="LightVLN · Onboard hardware"><img loading="lazy" decoding="async" src="assets/platforms/lightvln-hardware.webp" alt="DJI M350 RTK, Jetson Orin NX and the host running the simulator"><span>Onboard hardware</span></a><a class="platform-shot" href="assets/platforms/lightvln-campus.webp" aria-haspopup="dialog" data-title="LightVLN · Campus simulation"><img loading="lazy" decoding="async" src="assets/platforms/lightvln-campus.webp" alt="An onboard view of the campus reconstructed in Unreal Engine"><span>Campus simulation</span></a></div><div class="links"><a href="https://arxiv.org/abs/2610.05024">arXiv</a><a href="https://github.com/zhaoyiming/LightVLN">Code</a><a href="https://lightvln-aerial-navigation.warmgame4.chatgpt.site/">Project</a><a href="https://lightvln-aerial-navigation.warmgame4.chatgpt.site/#onboard">Onboard setup</a><a class="play" href="assets/lightvln.mp4"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16"><path d="M3 1L15 8 3 15Z" fill="currentColor"/></svg>Navigation demo</a></div>
+        </article><article class="project" id="rua">
           <div class="figure">
             <a class="paper-figure" href="assets/figures/lightvln-route.png" aria-haspopup="dialog">
               <img loading="lazy" decoding="async" src="assets/figures/lightvln-route.png" alt="Navigation example from LightVLN, from the library to the sports field">
@@ -124,24 +116,9 @@
             </a>
             <dl><div><dt>When to change course</dt><dd>Turning</dd></div><div><dt>When to slow down</dt><dd>Stopping</dd></div></dl>
           </div>
-          <div class="project-details">
-            <h4>RUA <span>Navigation decisions for UAVs</span></h4><p>I use RUA to match each part of a flight instruction to the drone’s camera view and past actions. My focus is on timing the turn at a landmark and slowing down early enough to stop at the destination.</p>
-            <div class="setup" id="rua-platform"><h5>OpenFly-E closed-loop simulation</h5><p>AirSim renders a new view after each action. These three camera frames show one simulated flight from street level to the rooftops and back down.</p></div>
-            <div class="platform-gallery"><a class="platform-shot" href="assets/platforms/rua-000.jpg" aria-haspopup="dialog" data-title="RUA · Street level"><img loading="lazy" decoding="async" src="assets/platforms/rua-000.jpg" alt="The first view along the street during a simulated flight"><span>Street level</span></a><a class="platform-shot" href="assets/platforms/rua-012.jpg" aria-haspopup="dialog" data-title="RUA · Above the roofs"><img loading="lazy" decoding="async" src="assets/platforms/rua-012.jpg" alt="The view over the roofs during the same flight"><span>Above the roofs</span></a><a class="platform-shot" href="assets/platforms/rua-027.jpg" aria-haspopup="dialog" data-title="RUA · Descent"><img loading="lazy" decoding="async" src="assets/platforms/rua-027.jpg" alt="Near a building after the drone descends"><span>Descent</span></a></div>
-          </div>
-        </article><article class="project" id="multi-agent">
-          <div class="figure">
-            <a class="paper-figure" href="assets/figures/h2mar-agents.png" aria-haspopup="dialog">
-              <img loading="lazy" decoding="async" src="assets/figures/h2mar-agents.png" alt="H²MAR agents assess motion and use a language model to review risk in context">
-              <span class="figure-caption"><span>H²MAR · Fig. 2</span><span>Enlarge <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6.5" cy="6.5" r="5"/><path d="M10 10l5 5M4 6.5h5m-2.5-2.5v5"/></svg></span></span>
-            </a>
-            <dl><div><dt>Estimate initial risk</dt><dd>Motion</dd></div><div><dt>Review flight constraints</dt><dd>Context</dd></div></dl>
-          </div>
-          <div class="project-details">
-            <h4>Multi-agent reasoning <span>H²MAR for UAV alerts</span></h4><p>In H²MAR, six agents extract cues such as distance and closing speed from 3D detections. Two agents use these cues to classify flight behavior and estimate the initial risk.</p>
-            <div class="setup" id="multi-agent-platform"><h5>Asynchronous risk assessment</h5><p>A language agent checks recent events, flight permissions and route constraints while the other agents process new frames. The same trajectory can warrant a different alert if clearance changes.</p></div>
-            <div class="platform-gallery"><a class="platform-shot" href="assets/platforms/h2mar-timeline.png" aria-haspopup="dialog" data-title="Multi-agent reasoning · H²MAR · Fig. 4 · Processing six frames"><img loading="lazy" decoding="async" src="assets/platforms/h2mar-timeline.png" alt="Detection and motion analysis continue while the language agent reviews the first frame"><span>H²MAR · Fig. 4 · Processing six frames</span></a></div>
-          </div><div class="links"><a href="#risk-platform">View the alert platform</a></div>
+          <h4>RUA <span>Navigation decisions for UAVs</span></h4><p>I use RUA to match each part of a flight instruction to the drone’s camera view and past actions. My focus is on timing the turn at a landmark and slowing down early enough to stop at the destination.</p>
+          <div class="setup" id="rua-platform"><h5>OpenFly-E closed-loop simulation</h5><p>AirSim renders a new view after each action. These three camera frames show one simulated flight from street level to the rooftops and back down.</p></div>
+          <div class="platform-gallery"><a class="platform-shot" href="assets/platforms/rua-000.jpg" aria-haspopup="dialog" data-title="RUA · Street level"><img loading="lazy" decoding="async" src="assets/platforms/rua-000.jpg" alt="The first view along the street during a simulated flight"><span>Street level</span></a><a class="platform-shot" href="assets/platforms/rua-012.jpg" aria-haspopup="dialog" data-title="RUA · Above the roofs"><img loading="lazy" decoding="async" src="assets/platforms/rua-012.jpg" alt="The view over the roofs during the same flight"><span>Above the roofs</span></a><a class="platform-shot" href="assets/platforms/rua-027.jpg" aria-haspopup="dialog" data-title="RUA · Descent"><img loading="lazy" decoding="async" src="assets/platforms/rua-027.jpg" alt="Near a building after the drone descends"><span>Descent</span></a></div>
         </article></div>
       </div>
 </div></section>
