@@ -33,6 +33,31 @@ $("#language").addEventListener("click", event => {
                  visible.find(el => el.getBoundingClientRect().top < 160 && el.getBoundingClientRect().bottom > 220);
   event.currentTarget.hash = target ? "#" + target.id : "#research";
 });
+const figureView = $("#figure-view");
+const figureScroll = figureView.querySelector(".figure-scroll");
+const figureZoom = $("#figure-zoom");
+function setFigureZoom(zoomed) {
+  figureScroll.classList.toggle("zoomed", zoomed);
+  figureZoom.textContent = zoomed ? (zh ? "适应屏幕" : "Fit to screen") : (zh ? "放大 2×" : "Zoom 2×");
+  figureScroll.scrollTo(0, 0);
+}
+figureZoom.onclick = figureScroll.querySelector("img").onclick = () => {
+  setFigureZoom(!figureScroll.classList.contains("zoomed"));
+};
+for (const link of all(".paper-figure")) link.onclick = event => {
+  if (!figureView.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  const title = link.querySelector(".figure-caption span").textContent;
+  const description = link.querySelector("img").alt;
+  $("#figure-title").textContent = title;
+  figureView.querySelector("p").textContent = description;
+  figureView.querySelector("a").href = link.href;
+  const image = figureView.querySelector("img");
+  image.alt = description;
+  image.src = link.href;
+  figureView.showModal();
+  setFigureZoom(window.matchMedia("(max-width: 600px)").matches);
+};
 for (const a of all(".play")) a.onclick = event => {
   if (!film.showModal || event.ctrlKey || event.metaKey) return;
   event.preventDefault();
@@ -42,6 +67,7 @@ for (const a of all(".play")) a.onclick = event => {
 film.addEventListener("close", () => video.pause());
 for (const b of all("[data-close]")) b.onclick = () => b.closest("dialog").close();
 for (const d of all("dialog")) d.onclick = e => {
+  if (e.target !== d) return;
   const r = d.getBoundingClientRect();
   if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close();
 };

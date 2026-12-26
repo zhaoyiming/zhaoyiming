@@ -38,7 +38,7 @@
 {设计基于 0.5B 语言骨干的导航策略，用 1 个视觉词元记录每帧历史观测，将当前视图从 256 个词元压缩到 32 个。在 OpenFly 的 Test-Seen 和 Test-Unseen 上，导航成功率分别达到 \textbf{50.93\%} 和 \textbf{36.14\%}，在 AerialVLN-S Val-Seen 上达到 25.83\%。\par
 在搭载 Jetson Orin NX 的大疆 M350 RTK 上完成闭环硬件在环验证。模型推理频率为 14.61\,Hz，端到端决策更新频率为 \textbf{11.13\,Hz}。\links{\href{\lvsite}{项目演示}\sep\href{\github/LightVLN}{代码}}}
 \work{RUA \textnormal{\enspace\textperiodcentered\enspace}无人机导航决策}{在研}
-{将 \ruapaper{Nav-RUA} 适配到无人机导航任务，结合分段指令、视觉观测与已执行的动作，研究无人机何时转向、何时继续飞行，以及如何在目标位置及时停下。}
+{利用 RUA 技术，将分段飞行指令与机载画面、历史动作对齐，判断无人机何时转向、继续飞行或减速，以便在目标位置停下。}
 \sect{其他研究与行业经历}
 \work{UltraSnoop \textnormal{\enspace\textperiodcentered\enspace}超声声学感知}{2020 年 10 月 -- 2022 年 10 月}
 {利用手机发出的超声啁啾信号及其反射信号定位按键，无需针对键盘训练模型或固定手机位置。}

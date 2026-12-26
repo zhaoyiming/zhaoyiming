@@ -67,12 +67,25 @@ def build(zh):
          [('11.13 Hz',t('Closed-loop decision rate','闭环决策频率')),('36.14%',t('OpenFly unseen success rate','OpenFly 未见场景成功率'))],
          [(papers[5][2],'arXiv'),(github+'/LightVLN',t('Code','代码')),(demo,t('Project & demos','项目与演示'))]),
         ('RUA','rua',t('Navigation decisions for UAVs','无人机导航决策'),
-         t('I am adapting Nav-RUA, a robot-use agent, to aerial navigation. It compares each part of a flight instruction with the drone’s camera view and past actions to decide when to turn and when to slow down before reaching the destination.',
-           '我正在将导航智能体 Nav-RUA 适配到无人机飞行任务。智能体对照分段指令、机载画面和已执行的动作，判断何时转向、何时继续飞行，以及何时开始减速，避免飞过目标位置。'),
+         t('I use RUA to match each part of a flight instruction to the drone’s camera view and past actions. My focus is on timing the turn at a landmark and slowing down early enough to stop at the destination.',
+           '我用 RUA 技术将分段飞行指令与机载画面、历史动作对齐，研究无人机如何在经过地标时准确转向，并在接近目标时及时减速，避免飞过终点。'),
          [(t('Turning','转向'),t('When to change course','判断转弯时机')),(t('Stopping','停机'),t('When to slow down','判断减速时机'))],
-         [('https://arxiv.org/abs/2612.20497',t('Original Nav-RUA paper','Nav-RUA 原论文'))])
+         [])
       ])
     ]
+    # The RUA card illustrates the navigation task with a route from our LightVLN paper.
+    figures = {
+        'fusion': ('srcf-system', 'SRCF-UAV', 1,
+                   t('Radar and camera fusion for 3D UAV detection', '雷达与相机融合的无人机三维检测框架')),
+        'stream': ('sqrcf-system', 'SQRCF-UAV', 1,
+                   t('Object queries across successive frames', '跨帧传递目标查询的流式检测框架')),
+        'risk': ('h2mar-overview', 'H²MAR', 1,
+                 t('Risk assessment across a gap in UAV detections', '无人机短暂漏检前后的风险评估')),
+        'navigation': ('lightvln-overview', 'LightVLN', 1,
+                       t('LightVLN architecture and hardware-in-the-loop evaluation', '轻量导航模型与硬件在环闭环评测')),
+        'rua': ('lightvln-route', 'LightVLN', 5,
+                t('Navigation example from LightVLN, from the library to the sports field', 'LightVLN 校园导航示例，从图书馆飞向运动场')),
+    }
     sections = []
     for title_group, projects in groups:
         panels = []
@@ -81,9 +94,21 @@ def build(zh):
             actions=''.join(link(u,n) for u,n in urls)
             if art=='navigation':
                 actions+=video
+            filename,source,number,alt=figures[art]
+            src=f'assets/figures/{filename}.png'
+            cap=source+t(f' · Fig. {number}',f' · 图 {number}')
+            if art=='rua':
+                cap+=t(' · Navigation example',' · 导航场景示例')
+            resources=f'<div class="links">{actions}</div>' if actions else ''
             panels.append(f'''<article class="project" id="{art}">
-          <div class="figure"><img loading="lazy" src="assets/{art}.svg" width="800" height="284" alt=""><dl>{facts}</dl></div>
-          <h4>{project} <span>{headline}</span></h4><p>{desc}</p><div class="links">{actions}</div>
+          <div class="figure">
+            <a class="paper-figure" href="{src}" aria-haspopup="dialog">
+              <img loading="lazy" decoding="async" src="{src}" alt="{alt}">
+              <span class="figure-caption"><span>{cap}</span><span>{t('Enlarge','放大')} <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6.5" cy="6.5" r="5"/><path d="M10 10l5 5M4 6.5h5m-2.5-2.5v5"/></svg></span></span>
+            </a>
+            <dl>{facts}</dl>
+          </div>
+          <h4>{project} <span>{headline}</span></h4><p>{desc}</p>{resources}
         </article>''')
         sections.append(f'''<div class="theme">
         <h3>{title_group}</h3>
@@ -183,6 +208,12 @@ def build(zh):
 </div></section>
 </main>
 <footer id="contact"><div class="wrap"><a href="mailto:{mail}">{mail}</a><div class="links">{link(pdfs[0],'English CV')}{link(pdfs[1],'中文简历')}<a href="#top">{t('Back to top','返回顶部')} ↑</a></div></div></footer>
+<dialog id="figure-view" aria-labelledby="figure-title">
+ <div class="bar"><b id="figure-title"></b><button data-close>{t('Close','关闭')} ×</button></div>
+ <div class="figure-scroll" tabindex="0"><img alt=""></div>
+ <p></p>
+ <div class="figure-tools"><button id="figure-zoom"></button><a target="_blank" rel="noopener">{t('Full resolution','查看原图')} ↗</a></div>
+</dialog>
 <dialog id="film" aria-label="LightVLN"><div class="bar"><b>LightVLN · {t('Campus navigation','校园导航')}</b><button data-close>{t('Close','关闭')} ×</button></div>
 <video controls playsinline preload="none" src="assets/lightvln.mp4"></video>
 <p>{t('The instruction is to rise beside the sports courts, fly toward the turquoise tennis courts and stop by the red markings. The two views show the same simulated flight.','飞行指令要求无人机在运动场旁升高，飞向蓝绿色网球场，并在红色标记旁停下。两幅画面分别从第一和第三人称视角展示同一段仿真飞行。')}</p></dialog>

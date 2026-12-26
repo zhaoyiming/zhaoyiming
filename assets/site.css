@@ -54,7 +54,31 @@ button[aria-pressed=true]{font-weight:650}
 .project p{font-size:15px;color:var(--dim);line-height:1.7;text-wrap:pretty;margin-bottom:16px}
 .project .links{gap:9px 16px;font-size:13px;margin-top:auto}
 .figure{overflow:hidden;border-radius:10px;background:white;border:1px solid var(--line)}
-.figure img{width:100%;height:auto;display:block}
+.paper-figure{display:block;padding:10px 11px 0;cursor:zoom-in;border-bottom:1px solid var(--line)}
+.paper-figure:focus-visible{outline-offset:-3px}
+.paper-figure img{width:100%;aspect-ratio:2.08;object-fit:contain;display:block}
+:is(#navigation,#rua) .paper-figure img{aspect-ratio:2.52}
+.figure-caption{display:flex;justify-content:space-between;gap:6px;padding:9px 4px 10px;align-items:center;color:var(--dim);font:480 12px/1.45 var(--sans)}
+.figure-caption span:last-child{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;color:var(--accent)}
+.paper-figure:hover .figure-caption span:last-child{text-decoration:underline;text-underline-offset:3px}
+#figure-view{width:min(94vw,1550px);padding:clamp(12px,2vw,22px)}
+#figure-view .bar{gap:12px;line-height:1.4}
+#figure-view .bar button{white-space:nowrap}
+.figure-scroll{margin-top:14px;overflow:auto;max-height:64vh;overscroll-behavior:contain;cursor:zoom-in}
+.figure-scroll:focus-visible{outline-offset:-2px}
+#figure-view .figure-scroll.zoomed img{width:200%;max-height:none;cursor:zoom-out}
+.figure-tools{display:flex;justify-content:center;gap:22px;align-items:center;margin-top:8px;font-size:14px;color:var(--accent)}
+.figure-tools>*{padding:5px 0}
+.figure-tools>*:hover{text-decoration:underline;text-underline-offset:3px}
+#figure-view img{display:block;width:100%;max-height:64vh;object-fit:contain}
+#figure-view p{color:var(--dim);font-size:14px;text-align:center}
+@media(max-width:800px){
+ #fusion .paper-figure img{aspect-ratio:auto}
+ #stream .paper-figure img{aspect-ratio:2.96}
+ #risk .paper-figure img{aspect-ratio:2.44}
+ #rua .paper-figure img{aspect-ratio:4.16}
+ .figure-caption{font-size:11.5px}
+}
 dl{display:grid;grid-template-columns:.94fr 1.1fr;padding:16px 0}
 dl div{display:flex;flex-direction:column-reverse;justify-content:flex-end;padding:0 clamp(12px,1.5vw,22px)}
 dl div+div{border-left:1px solid var(--line)}

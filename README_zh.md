@@ -9,7 +9,7 @@
 ## 近期论文
 
 - **2026 年 10 月** · [LightVLN](https://arxiv.org/abs/2610.05024) · 发布预印本，已投稿至 ICRA 2027（CCF-B）
-- **2026 年 10 月** · [Sensing in Low-altitude Wireless Networks](https://doi.org/10.1109/MCOM.001.2600143) · 发表于 IEEE Communications Magazine（2024 年影响因子 8.2）
+- **2026 年 10 月** · [Sensing in Low-altitude Wireless Networks](https://doi.org/10.1109/MCOM.001.2600143) · 发表于 IEEE Communications Magazine（2025 年影响因子 8.4）
 - **2026 年 9 月** · [SRCF-UAV](https://doi.org/10.1109/ICRA57385.2026.11696672) · ICRA 2026（CCF-B）论文收录于 IEEE Xplore
 - **2026 年 9 月** · [SQRCF-UAV](https://zhaoyiming.github.io/research-cv/zh.html#sqrcf-paper) · 投稿至 ICRA 2027（CCF-B）
 
