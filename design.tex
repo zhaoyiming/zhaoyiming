@@ -1,65 +1,127 @@
-% Shared design for the English and Chinese CVs. XeLaTeX / TeX Live.
-\usepackage[a4paper,left=18mm,right=18mm,top=15.5mm,bottom=18.5mm,footskip=10mm]{geometry}
-\usepackage{fix-cm,fontspec,xeCJK,xcolor,fancyhdr,hyperref}
-\setmainfont{LibertinusSerif-Regular.otf}[BoldFont=LibertinusSerif-Bold.otf,ItalicFont=LibertinusSerif-Italic.otf,BoldItalicFont=LibertinusSerif-BoldItalic.otf]
-\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf,ItalicFont=texgyreheros-italic.otf,BoldItalicFont=texgyreheros-bolditalic.otf]
-\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]
+\usepackage[a4paper,left=20mm,right=20mm,top=15mm,bottom=17mm]{geometry}
+\usepackage{fix-cm}
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+\usepackage{tabularx}
+\usepackage{needspace}
+
+% Explicit TeX Live fonts; no proprietary fonts or synthetic bold.
+\setmainfont{texgyretermes-regular.otf}[
+  BoldFont=texgyretermes-bold.otf,ItalicFont=texgyretermes-italic.otf,
+  BoldItalicFont=texgyretermes-bolditalic.otf]
+\setsansfont{texgyretermes-regular.otf}[
+  BoldFont=texgyretermes-bold.otf,ItalicFont=texgyretermes-italic.otf,
+  BoldItalicFont=texgyretermes-bolditalic.otf]
+\setCJKmainfont{FandolSong-Regular.otf}[
+  BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]
 \setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
-\definecolor{navy}{HTML}{1B2123}
-\definecolor{ink}{HTML}{282C2F}
-\definecolor{blue}{HTML}{235F62}
-\definecolor{muted}{HTML}{505B60}
-\definecolor{rulecolor}{HTML}{B6BDBB}
-\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue,pdfauthor={Yiming Zhao},pdftitle={\docname}}
+
+\definecolor{navy}{HTML}{1A3C5E}
+\definecolor{gray3}{HTML}{555555}
+\definecolor{gray4}{HTML}{888888}
+\definecolor{grayline}{HTML}{B0B8C0}
+\hypersetup{colorlinks=true,urlcolor=navy,linkcolor=navy,
+  pdfauthor={\CVName},pdftitle={\CVLabel{} --- \CVName}}
+\urlstyle{same}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
 \setlength{\emergencystretch}{1.5em}
-\hyphenpenalty=4800
-\exhyphenpenalty=4800
+\hyphenpenalty=3000
+\exhyphenpenalty=3000
 \raggedbottom
-\newcommand{\sml}{\sffamily\fontsize{9.1}{12.4}\selectfont}
-\newcommand{\site}{https://zhaoyiming.github.io/research-cv/}
-\newcommand{\scholar}{https://scholar.google.com/citations?user=BeujiMAAAAAJ}
-\newcommand{\mail}{yzhao517@connect.hkust-gz.edu.cn}
-\newcommand{\personal}{zym736531683@gmail.com}
-\newcommand{\github}{https://github.com/zhaoyiming}
-\newcommand{\ghdata}{https://huggingface.co/datasets/mingmingmo/SRCF-UAV}
-\newcommand{\lvsite}{https://lightvln-aerial-navigation.warmgame4.chatgpt.site/}
-\newcommand{\sep}{\hspace{6pt}{\color{rulecolor}\textbar}\hspace{6pt}}
-\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
-\renewcommand{\footrulewidth}{0.4pt}
-\renewcommand{\footrule}{\color{rulecolor}\hrule width\headwidth height0.4pt\vskip4pt}
-\fancyfoot[L]{{\sml\color{muted}\footername}}
-\fancyfoot[R]{{\sml\color{muted}\thepage\, /\, 2}}
-\AtBeginDocument{\color{ink}\fontsize{11}{14.5}\selectfont}
 
-\newcommand{\hero}[5]{%
-  {\fontsize{31}{35}\selectfont\color{navy}#1\hspace{12pt}{\fontsize{14}{19}\selectfont\color{muted}#2}\hfill{\sml #5}\par}
-  \vspace{3pt}{\fontsize{11.5}{14}\selectfont #3\par}
-  \vspace{2pt}{\fontsize{10.8}{13}\selectfont\color{muted}#4\par}
-  \vspace{3pt}{\sml\href{mailto:\mail}{\mail}\sep\href{mailto:\personal}{\personal}\hfill
-     \href{\scholar}{Google Scholar}\sep\href{\github}{GitHub}\par}}
-\newcommand{\sect}[1]{%
-  \par\addvspace{10pt}{\fontsize{15}{18}\selectfont\bfseries\color{navy}#1\par}%
-  \nobreak\vspace{2pt}{\color{rulecolor}\hrule height .45pt}\nobreak\vspace{6pt}}
-\newcommand{\rec}[3]{%
-  \par\addvspace{4pt}{\bfseries\color{navy}#1\hfill{\sml\mdseries\color{muted}#2}\par}
-  \nobreak{\fontsize{10.6}{13.2}\selectfont #3\par}}
-\newcommand{\lineitem}[2]{\par #1\hfill{\sml\color{muted}#2}\par}
-\newcommand{\work}[3]{\par\addvspace{8pt}{\bfseries\color{navy}\fontsize{11.8}{14}\selectfont
-  #1\hfill{\sml\mdseries\color{muted}#2}\par}
-  \nobreak\vspace{2pt}#3\par}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\rmfamily\footnotesize\color{gray4}\CVName{} --- \CVLabel}
+\fancyhead[R]{\rmfamily\footnotesize\color{gray4}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\headheight}{14pt}
+\fancypagestyle{firstpage}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}}
+
+% ===== TYPOGRAPHY: edit centrally, never compress individual sections =====
+\ifCVChinese
+  \newcommand{\cvbodyspacing}{16}
+  \newcommand{\cvsmallspacing}{14}
+  \newcommand{\cvrecordgap}{4pt}
+  \newcommand{\cvsectiongap}{8pt}
+  \newcommand{\cvpapergap}{2pt}
+  \newcommand{\cvskillwidth}{7em}
+\else
+  \newcommand{\cvbodyspacing}{14}
+  \newcommand{\cvsmallspacing}{13}
+  \newcommand{\cvrecordgap}{6pt}
+  \newcommand{\cvsectiongap}{10pt}
+  \newcommand{\cvpapergap}{3pt}
+  \newcommand{\cvskillwidth}{8.8em}
+\fi
+\makeatletter
+\renewcommand\normalsize{\@setfontsize\normalsize{11}{\cvbodyspacing}}
+\renewcommand\small{\@setfontsize\small{10}{\cvsmallspacing}}
+\renewcommand\footnotesize{\@setfontsize\footnotesize{9}{11.5}}
+\makeatother
+\AtBeginDocument{\normalsize}
+\newcommand{\cvheadingfont}{\rmfamily}
+\newcommand{\cventrygap}{\par\addvspace{\cvrecordgap}}
+\newcommand{\cvsection}[1]{%
+  \par\addvspace{\cvsectiongap}\Needspace{4\baselineskip}%
+  {\cvheadingfont\bfseries\fontsize{12}{15}\selectfont\color{navy}#1\par}%
+  \nobreak\vspace{3pt}{\color{grayline}\hrule height 0.4pt}%
+  \nobreak\vspace{5pt}%
+}
+
+% Two-line record: title | location/organization; degree/role | dates.
+% The record header stays together; long left fields wrap without hitting dates.
+\newcommand{\cvrecord}[4]{%
+  \par\Needspace{3\baselineskip}\noindent
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X >{\raggedleft\arraybackslash}p{0.32\textwidth}@{}}
+  \textbf{#1} & {\small\textcolor{gray3}{#2}}\\
+  #3 & {\small\textcolor{gray3}{#4}}
+  \end{tabularx}\par
+}
+\newcommand{\cvaward}[2]{%
+  \noindent\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X >{\raggedleft\arraybackslash}p{0.22\textwidth}@{}}
+  #1 & {\small\textcolor{gray3}{#2}}
+  \end{tabularx}\par
+}
+\newenvironment{cvitems}{\begin{itemize}[
+  leftmargin=1.5em,labelsep=0.55em,itemsep=1pt,topsep=2pt,
+  partopsep=0pt,parsep=0pt]}{\end{itemize}}
+\newenvironment{cvpublications}{\begin{enumerate}[
+  leftmargin=1.6em,labelwidth=1em,labelsep=0.6em,label=\arabic*.,
+  itemsep=\cvpapergap,topsep=0pt,partopsep=0pt,parsep=0pt,align=left]\raggedright}{\end{enumerate}}
+\newenvironment{cvskills}{\par\noindent\tabularx{\textwidth}{@{}>{\bfseries\raggedright\arraybackslash}p{\cvskillwidth}>{\raggedright\arraybackslash}X@{}}}{\endtabularx\par}
+
+
+\newcommand{\cvresearch}[3]{%
+  \par\Needspace{5\baselineskip}{\raggedright\textbf{#1}\par}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X >{\raggedleft\arraybackslash}p{0.32\textwidth}@{}}
+  #2 & {\small\textcolor{gray3}{#3}}
+  \end{tabularx}\par
+}
+
+\newcommand{\CVEmail}{zym736531683@gmail.com}
+\newcommand{\CVAcademicEmail}{yzhao517@connect.hkust-gz.edu.cn}
+\newcommand{\CVCodeURL}{https://github.com/zhaoyiming}
+\newcommand{\CVHomeURL}{https://zhaoyiming.github.io/research-cv/\ifCVChinese zh.html\fi}
 \newcommand{\supervisor}[1]{\href{https://facultyprofiles.hkust-gz.edu.cn/faculty-personal-page/ZHENG-Xinhu/xinhuzheng}{#1}}
-\newcommand{\me}{\textbf{Yiming Zhao}}
-\newcommand{\paper}[6]{%
-  \par\addvspace{5.1pt}\begingroup
-  \raggedright\leftskip=.078\linewidth\fontsize{10.45}{13.1}\selectfont
-  \noindent\llap{\makebox[.078\linewidth][l]{{\sml\color{muted}#1}}}%
-  {\bfseries\color{navy}#4}\par
-  {\fontsize{10.3}{12.5}\selectfont #5\par}
-  {\fontsize{10.3}{12.5}\selectfont\itshape\color{muted}%
-   \if\relax\detokenize{#3}\relax #2\else\href{#3}{#2}\fi%
-   \if\relax\detokenize{#6}\relax\else\sep{\sml\upshape #6}\fi\par}\endgroup}
-\newcommand{\skill}[2]{\par\addvspace{2pt}\noindent\makebox[0.208\linewidth][l]{{\bfseries\color{navy}#1}}\parbox[t]{0.792\linewidth}{\raggedright #2}\par}
-\newcommand{\links}[1]{{\sml #1}}
+\newcommand{\projectlink}[2]{\href{\CVHomeURL\##1}{#2}}
 \newcommand{\mar}{H\textsuperscript{2}MAR}
+\newcommand{\me}{\textbf{Yiming Zhao}}
+\newcommand{\preprintlabel}{Preprint}
+\newcommand{\paper}[6]{%
+  \item #5. ``#4.'' %
+  \def\cvvenue{#2}\def\cvpending{\submitted}%
+  \ifx\cvvenue\cvpending
+    \submitted~(#6).%
+    \if\relax\detokenize{#3}\relax\else\space\href{#3}{\preprintlabel}.\fi
+    \renewcommand{\preprintlabel}{Preprint}%
+  \else
+    \href{#3}{\textcolor{black}{\textit{#2}}},~#1%
+    \if\relax\detokenize{#6}\relax\else~\mbox{(#6)}\fi.%
+  \fi
+}

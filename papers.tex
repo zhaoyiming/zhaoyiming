@@ -1,31 +1,55 @@
 % Publication years follow the publisher. Author order follows each linked record.
+% Keep record order stable for existing links on the site. The CV order is set below.
+\newcommand{\pubSRCF}{%
 \paper{2026}{IEEE International Conference on Robotics and Automation (ICRA), pp. 6510--6517}{https://doi.org/10.1109/ICRA57385.2026.11696672}
   {SRCF-UAV: Sparse Radar-Camera Fusion for 3D UAV Detection}
   {\me, Zijun Gong, Yang Yang, Ying Cui*}
   {CCF-B}
+}
+\newcommand{\pubComMag}{%
 \paper{2026}{IEEE Communications Magazine}{https://doi.org/10.1109/MCOM.001.2600143}
   {Sensing in Low-altitude Wireless Networks: Systems, Techniques, and Developments}
   {Zihao Tao, \me, Hongtao Zhao, Zijun Gong, Ying Cui*}
   {2025 IF 8.4}
+}
+\newcommand{\pubUltraSnoop}{%
 \paper{2023}{ACM Transactions on Internet of Things}{https://doi.org/10.1145/3614440}
   {UltraSnoop: Placement-agnostic Keystroke Snooping via Smartphone-based Ultrasonic Sonar}
   {Yanchao Zhao, \me*, Si Li, Hao Han, Lei Xie}
   {2025 IF 4.3}
+}
+\newcommand{\pubMotion}{%
 \paper{2022}{Wireless Communications and Mobile Computing}{https://doi.org/10.1155/2022/6879206}
   {Motion Gesture Delimiters for Smartwatch Interaction}
   {\me, Yanchao Zhao, Huawei Tu*, Qihan Huang, Wenlai Zhao, Wenhao Jiang}
   {CCF-C}
+}
+\newcommand{\pubVoxSRC}{%
 \paper{2021}{VoxSRC Workshop at Interspeech 2021}{https://www.robots.ox.ac.uk/~vgg/data/voxceleb/data_workshop_2021/reports/Tencent_diarization.pdf}
   {Tencent Speaker Diarization System for the VoxCeleb Speaker Recognition Challenge 2021}
   {Naijun Zheng, Na Li*, \me, Chao Weng, Dan Su}
   {}
-\vspace{4pt}{\sml\color{muted}* \corresponding\par}
-\sect{\submissions}
+}
+\newcommand{\pubLightVLN}{%
+\renewcommand{\preprintlabel}{arXiv:2610.05024}%
 \paper{2026}{\submitted}{https://arxiv.org/abs/2610.05024}
   {LightVLN: Efficient Aerial Vision-and-Language Navigation with Compact Memory and History-Guided Local Aggregation}
-  {\me, Tianshun Li, Jingle He, Ruonan Chai, Xinhu Zheng*\qquad\links{\href{https://arxiv.org/abs/2610.05024}{arXiv:2610.05024}}}
+  {\me, Tianshun Li, Jingle He, Ruonan Chai, Xinhu Zheng*}
   {CCF-B}
+}
+\newcommand{\pubSQRCF}{%
 \paper{2026}{\submitted}{}
   {SQRCF-UAV: A Streaming Query-Based Radar--Camera Fusion Method for Real-Time 3D UAV Detection and Estimation}
   {\me, Ying Cui*}
   {CCF-B}
+}
+
+\begin{cvpublications}
+\pubLightVLN
+\pubComMag
+\pubSRCF
+\pubSQRCF
+\pubUltraSnoop
+\pubMotion
+\pubVoxSRC
+\end{cvpublications}
