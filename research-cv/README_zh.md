@@ -1,5 +1,7 @@
 # 赵一鸣 · Yiming Zhao
 
+简历和学术主页统一在 [zhaoyiming/research-cv](https://github.com/zhaoyiming/zhaoyiming/tree/main/research-cv) 维护。
+
 - **[具身智能](https://zhaoyiming.github.io/research-cv/zh.html#embodied-ai)** · 视觉语言导航、机载推理与机载部署。
 - **[无人机低空智能](https://zhaoyiming.github.io/research-cv/zh.html#low-altitude)** · 雷达与相机融合、无人机三维检测与飞行风险评估。
 - **[大语言模型（LLM）](https://zhaoyiming.github.io/research-cv/zh.html#llm)** · RUA 与多智能体推理。
@@ -22,7 +24,7 @@
 <details>
 <summary>编译简历与生成网页</summary>
 
-使用 XeLaTeX，所需的 Libertinus Serif、TeX Gyre Heros 和 Fandol 均随 TeX Live 提供。两份简历共用 `design.tex` 和 `papers.tex`。在 Overleaf 中上传四个 TeX 文件，选择 `main_zh.tex` 或 `main.tex` 为主文件。
+在本文件所在目录使用 XeLaTeX 编译，所需的 TeX Gyre Termes 和 Fandol 均随 TeX Live 提供。两份简历共用 `design.tex` 和 `papers.tex`。在 Overleaf 中上传四个 TeX 文件，选择 `main_zh.tex` 或 `main.tex` 为主文件。
 
 ```sh
 latexmk -xelatex -jobname=赵一鸣_CV_CN main_zh.tex

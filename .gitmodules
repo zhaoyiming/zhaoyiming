@@ -1,0 +1,3 @@
+[submodule "blog/themes/material"]
+	path = blog/themes/material
+	url = https://github.com/iblh/hexo-theme-material.git

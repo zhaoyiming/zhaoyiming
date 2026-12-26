@@ -1,5 +1,7 @@
 # Yiming Zhao · 赵一鸣
 
+The CVs and academic site are maintained in [zhaoyiming/research-cv](https://github.com/zhaoyiming/zhaoyiming/tree/main/research-cv).
+
 - **[Embodied AI](https://zhaoyiming.github.io/research-cv/#embodied-ai)** · Vision-and-language navigation, onboard inference, and onboard deployment.
 - **[Low-altitude UAV intelligence](https://zhaoyiming.github.io/research-cv/#low-altitude)** · Radar–camera fusion, 3D UAV detection, and flight risk assessment.
 - **[LLM](https://zhaoyiming.github.io/research-cv/#llm)** · RUA and multi-agent reasoning.
@@ -22,7 +24,7 @@
 <details>
 <summary>Build the CVs and website</summary>
 
-Use XeLaTeX with TeX Live, Libertinus Serif, TeX Gyre Heros and Fandol fonts. Both editions share `design.tex` and `papers.tex`. In Overleaf, upload the four TeX files and choose `main.tex` or `main_zh.tex` as the main document.
+Run the commands in this directory with XeLaTeX, TeX Gyre Termes and Fandol from TeX Live. Both editions share `design.tex` and `papers.tex`. In Overleaf, upload the four TeX files and choose `main.tex` or `main_zh.tex` as the main document.
 
 ```sh
 latexmk -xelatex -jobname=Yiming_Zhao_CV_EN main.tex
