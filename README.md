@@ -1,7 +1,8 @@
 ## Yiming Zhao · 赵一鸣
 
-- **[Embodied AI](https://zhaoyiming.github.io/research-cv/#embodied-ai)** · Vision-and-language navigation, onboard inference and action planning.
-- **[Low-altitude UAV intelligence](https://zhaoyiming.github.io/research-cv/#low-altitude)** · Radar–camera fusion, 3D UAV tracking and flight risk assessment.
+- **[Embodied AI](https://zhaoyiming.github.io/research-cv/#embodied-ai)** · Vision-and-language navigation, onboard inference, and onboard deployment.
+- **[Low-altitude UAV intelligence](https://zhaoyiming.github.io/research-cv/#low-altitude)** · Radar–camera fusion, 3D UAV detection, and flight risk assessment.
+- **[LLM](https://zhaoyiming.github.io/research-cv/#llm)** · RUA and multi-agent reasoning.
 
 **I am seeking postdoctoral positions and research internships in UAV autonomy, embodied AI, and related areas.**
 
