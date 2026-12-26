@@ -14,11 +14,11 @@ pdfs = ['Yiming_Zhao_CV_EN.pdf','赵一鸣_CV_CN.pdf']
 pages = ['index.html','zh.html']
 papers = []
 for record in (root/'papers.tex').read_text().split(r'\paper')[1:]:
-    line,title,authors = record.splitlines()[:3]
+    line,title,authors,rank = record.splitlines()[:4]
     year,venue,url = re.findall(r'\{(.*?)\}', line)
     title = title.strip()[1:-1].replace('--','–')
     authors = authors.strip()[1:-1].split(r'\qquad')[0].replace(r'\me','Yiming Zhao')
-    papers.append((year,venue.replace('--','–'),url,title,authors))
+    papers.append((year,venue.replace('--','–'),url,title,authors,rank.strip()[1:-1]))
 assert len(papers) == 7
 
 def link(url,name):
@@ -30,8 +30,8 @@ def build(zh):
     name=t('Yiming Zhao','赵一鸣')
     second=t('赵一鸣','Yiming Zhao')
     title=name+' · '+t('Academic CV','学术简历')
-    bio=t("My research focuses on aerial vision-and-language navigation, radar–camera fusion for 3D UAV detection, and risk assessment in low-altitude airspace.",
-          "研究方向包括无人机视觉语言导航、基于雷达与相机融合的无人机三维检测，以及低空飞行风险评估。")
+    bio=t("My research focuses on low-altitude intelligence and embodied AI. I study multimodal perception, vision-and-language navigation, and autonomous decision-making for UAVs.",
+          "研究方向为低空智能与具身智能，聚焦无人机多模态感知、视觉语言导航与自主决策。")
     availability=t("I am seeking postdoctoral positions and research internships in UAV autonomy, embodied AI, and related areas.",
                    "目前正在寻找无人机自主系统、具身智能等方向的博士后岗位或科研实习机会。")
     institution=t('The Hong Kong University of Science and Technology (Guangzhou)','香港科技大学（广州）')
@@ -42,39 +42,53 @@ def build(zh):
     video=f'<a class="play" href="assets/lightvln.mp4"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16"><path d="M3 1L15 8 3 15Z" fill="currentColor"/></svg>{play}</a>'
     download=t('Download CV','下载简历')
     navcv=f'<a class="download" href="{pdfs[zh]}" download>{download} <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 14v3h14v-3" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></a>'
-    projects=[
-      ('LightVLN','navigation',t('Navigation from natural language','从自然语言指令到飞行动作'),
-       t('How much of a flight does a drone need to remember? LightVLN stores each past view in one token and compresses the current view from 256 tokens to 32. This keeps the policy small enough to run on a Jetson Orin NX.',
-         '无人机执行一条指令时，需要记住多少沿途画面？LightVLN 用一个词元记录每一帧历史观测，再把当前视图从 256 个词元压缩到 32 个，让模型能在机载 Jetson Orin NX 上运行。'),
-       [('11.13 Hz',t('Closed-loop decision rate','闭环决策频率')),('36.14%',t('OpenFly unseen success rate','OpenFly 未见场景成功率'))],
-       [(papers[5][2],'arXiv'),(github+'/LightVLN',t('Code','代码')),(demo,t('Project & demos','项目与演示'))]),
-      ('SRCF-UAV','fusion',t('Finding small aircraft in 3D','用雷达和相机定位小型无人机'),
-       t('Radar measures range and motion. A camera provides visual detail. I built a synchronized capture platform with RTK positioning and used both sensors to locate aircraft in 3D. The dataset and trained models are public.',
-         '雷达提供距离与运动信息，相机提供外观细节。我搭建了带 RTK 定位的同步采集平台，将两种传感器的观测融合用于无人机三维定位，并公开了数据集和模型权重。'),
-       [('20,000+',t('UAV instances','无人机实例')),('91.65%',t('Best mAP in the ICRA paper','ICRA 论文最高 mAP'))],
-       [(papers[0][2],t('Paper','论文')),(github+'/SRCF-UAV',t('Code','代码')),(data,t('Dataset','数据集')),(github+'/SRCF-UAV/releases/tag/r50-v2.0',t('Weights','权重'))]),
-      ('SQRCF-UAV','stream',t('Detection across consecutive frames','连续观测中的流式检测'),
-       t('A detector that starts over on every frame discards useful evidence. SQRCF-UAV carries object queries forward as radar and camera measurements arrive. I tested detection accuracy offline and measured latency on the online prototype.',
-         '逐帧独立检测容易丢失历史线索。SQRCF-UAV 在连续的雷达和相机观测之间传递目标查询，跟踪无人机的位置和速度。离线实验评估检测精度，在线原型用于测量系统延迟。'),
-       [('88.44%',t('Offline mAP','离线 mAP')),('95 ms',t('Mean online system latency','在线平均系统延迟'))],
-       [('#sqrcf-paper',t('Submitted manuscript','在投稿件'))]),
-      ('H²MAR','risk',t('When should a flight trigger an alert?','什么样的飞行需要预警？'),
-       t('The same trajectory can mean different things depending on flight permissions and the mission. A fast model assesses motion frame by frame. A language model uses context to reassess the risk. The figures below come from an offline study across eight settings.',
-         '同一条轨迹在不同授权和任务下，风险可能不同。快速模型逐帧分析飞行行为，大语言模型结合上下文重新判断风险。以下结果来自覆盖八种情境的离线评测。'),
-       [('8,921',t('Annotated decisions','标注决策')),('86.92%',t('Risk macro-F1, 4B model','4B 模型风险分类宏平均 F1'))],
-       [('#contact',t('Discuss this ongoing work','交流在研工作'))])]
-    controls=''
-    panels=''
-    for i,(project,art,headline,desc,metrics,urls) in enumerate(projects):
-        controls+=f'<button data-project="{art}" aria-controls="{art}" aria-pressed="{str(i==0).lower()}">{project}</button>'
-        facts=''.join(f'<div><dt>{caption}</dt><dd>{val}</dd></div>' for val,caption in metrics)
-        actions=''.join(link(u,n) for u,n in urls)
-        if art=='navigation':
-            actions+=video
-        panels+=f'''<article class="project" id="{art}">
+    groups = [
+      (t('Low-altitude perception and early warning','低空感知与风险预警'), [
+        ('SRCF-UAV','fusion',t('3D UAV detection','无人机三维检测'),
+         t('For Phase I of HKUST(GZ)’s low-altitude economy project with Asmote, I built a synchronized radar, camera and RTK platform. I fused radar returns with image features to locate UAVs in 3D.',
+           '在香港科技大学（广州）与智慧尘埃（Asmote）合作的低空经济项目一期中，我搭建了雷达、相机与 RTK 同步采集平台，融合雷达回波和图像特征，实现无人机三维定位。'),
+         [('20,000+',t('UAV instances','无人机实例')),('91.65%',t('Peak mAP (ICRA paper)','ICRA 论文最高 mAP'))],
+         [(papers[0][2],t('Paper','论文')),(github+'/SRCF-UAV',t('Code','代码')),(data,t('Dataset','数据集')),(github+'/SRCF-UAV/releases/tag/r50-v2.0',t('Weights','权重'))]),
+        ('SQRCF-UAV','stream',t('Streaming detection','流式三维检测'),
+         t('I extended radar–camera fusion to continuous observations. Passing object queries from frame to frame lets the detector update a drone’s position and velocity as new measurements arrive.',
+           '我将雷达与相机融合从单帧检测扩展到连续观测。模型在相邻帧间传递目标查询，随新观测更新无人机的位置与速度，并在在线原型上评估实时性。'),
+         [('88.44%',t('Offline mAP','离线 mAP')),('95 ms',t('Mean system latency','平均系统延迟'))],
+         [('#sqrcf-paper',t('Submitted manuscript','在投稿件'))]),
+        ('H²MAR','risk',t('Flight risk assessment','飞行风险评估'),
+         t('A flight path can be routine for an authorized inspection and unsafe in another context. I pair frame-by-frame motion analysis with a language model that checks permissions and mission constraints.',
+           '同一条航迹可能是获准执行的巡检任务，也可能需要触发预警。我用快速模型逐帧分析飞行行为，再由大语言模型结合飞行授权和任务要求复核风险等级。'),
+         [('8,921',t('Annotated decisions','标注决策')),('86.92%',t('Offline macro-F1 (4B)','离线宏平均 F1（4B）'))],
+         [('#contact',t('Discuss this work','交流在研工作'))])
+      ]),
+      (t('Embodied AI and aerial navigation','具身智能与无人机导航'), [
+        ('LightVLN','navigation',t('Onboard vision-and-language navigation','机载视觉语言导航'),
+         t('LightVLN follows flight instructions using a compact visual memory. It stores each past frame in one token and compresses the current view from 256 tokens to 32. I tested the policy on a DJI M350 RTK with a Jetson Orin NX in a hardware-in-the-loop setup.',
+           'LightVLN 用紧凑的视觉记忆执行自然语言飞行指令。每帧历史画面只保留一个词元，当前视图从 256 个词元压缩到 32 个。我在搭载 Jetson Orin NX 的大疆 M350 RTK 上完成了闭环硬件在环验证。'),
+         [('11.13 Hz',t('Closed-loop decision rate','闭环决策频率')),('36.14%',t('OpenFly unseen success rate','OpenFly 未见场景成功率'))],
+         [(papers[5][2],'arXiv'),(github+'/LightVLN',t('Code','代码')),(demo,t('Project & demos','项目与演示'))]),
+        ('RUA','rua',t('Navigation decisions for UAVs','无人机导航决策'),
+         t('I am adapting Nav-RUA, a robot-use agent, to aerial navigation. It compares each part of a flight instruction with the drone’s camera view and past actions to decide when to turn and when to slow down before reaching the destination.',
+           '我正在将导航智能体 Nav-RUA 适配到无人机飞行任务。智能体对照分段指令、机载画面和已执行的动作，判断何时转向、何时继续飞行，以及何时开始减速，避免飞过目标位置。'),
+         [(t('Turning','转向'),t('When to change course','判断转弯时机')),(t('Stopping','停机'),t('When to slow down','判断减速时机'))],
+         [('https://arxiv.org/abs/2612.20497',t('Original Nav-RUA paper','Nav-RUA 原论文'))])
+      ])
+    ]
+    sections = []
+    for title_group, projects in groups:
+        panels = []
+        for project,art,headline,desc,metrics,urls in projects:
+            facts=''.join(f'<div><dt>{caption}</dt><dd>{val}</dd></div>' for val,caption in metrics)
+            actions=''.join(link(u,n) for u,n in urls)
+            if art=='navigation':
+                actions+=video
+            panels.append(f'''<article class="project" id="{art}">
           <div class="figure"><img loading="lazy" src="assets/{art}.svg" width="800" height="284" alt=""><dl>{facts}</dl></div>
-          <div class="detail"><h3><span>{project} · </span>{headline}</h3><p>{desc}</p><div class="links">{actions}</div></div>
-        </article>'''
+          <h4>{project} <span>{headline}</span></h4><p>{desc}</p><div class="links">{actions}</div>
+        </article>''')
+        sections.append(f'''<div class="theme">
+        <h3>{title_group}</h3>
+        <div class="projects">{"".join(panels)}</div>
+      </div>''')
     entries=''
     # Use public paper events, never repository commits, for the web chronology.
     # For equal months the exact event dates below break ties.
@@ -91,30 +105,43 @@ def build(zh):
     for i, paper in enumerate(papers):
         event, = [v for k,v in events.items() if paper[3].startswith(k)]
         chronology.append((event[0],t(*event[1:]),i,paper))
-    for date,event,i,(year,venue,url,paper,authors) in sorted(chronology,reverse=True):
+    for date,event,i,(year,venue,url,paper,authors,rank) in sorted(chronology,reverse=True):
         month=int(date[5:7])
         stamp=t('Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()[month-1]+' '+date[:4],date[:4]+' 年 '+str(month)+' 月')
         submitted=venue==r'\submitted'
         key='submitted' if submitted else 'published'
         if submitted: venue=t('Submitted to ICRA 2027','已投稿至 ICRA 2027')
+        badge = f'<span class="rank">{rank}</span>' if rank else ''
         by=authors.replace('Yiming Zhao','<strong>Yiming Zhao</strong>')
         label=link(url,paper) if url else paper
         citation=f"{authors.replace('*','')}. {paper}. {venue}, {year}." + (f' {url}' if url else '')
         links=link(url,'arXiv' if submitted else ('DOI' if 'doi.org' in url else 'PDF')) if url else ''
         entries+=f'''<article data-status="{key}" id="{('sqrcf-paper' if i==6 else 'paper-'+str(i))}">
           <div class="event"><time datetime="{date[:7]}">{stamp}</time><span>{event}</span></div><div class="entry"><h3 lang="en">{label}</h3><p class="authors" lang="en">{by}</p>
-          <p class="venue">{venue}</p></div><div class="paper-actions">{links}
+          <p class="venue">{venue}{badge}</p></div><div class="paper-actions">{links}
           <button data-cite="{escape(citation)}" aria-label="{t('Cite','引用')} {paper}">{t('Cite','引用')}</button></div></article>'''
+    supervisor = link('https://facultyprofiles.hkust-gz.edu.cn/faculty-personal-page/ZHENG-Xinhu/xinhuzheng',
+                      t('Prof. Xinhu Zheng','郑心湖教授'))
     records=[
-      ('2024 – '+t('present','至今'),institution,t('PhD student, Internet of Things','物联网学域博士研究生')),
-      ('2020 – 2023',t('Nanjing University of Aeronautics and Astronautics','南京航空航天大学'),t('Master’s in Software Engineering','软件工程硕士')),
-      ('2016 – 2020',t('Henan University','河南大学'),t('Bachelor’s in Network Engineering','网络工程学士')),
-      ('2018 – 2019',t('Yuan Ze University','元智大学'),t('Exchange in Information Engineering','资讯工程专业交换生'))]
+      ('2024 – '+t('present','至今'),institution,t('PhD student, Internet of Things','物联网学域博士研究生'),
+       t(f'Supervisor: {supervisor}<br>Seamless Connectivity and Connected Intelligence Center (SC²I)<br>Guangdong Provincial Key Laboratory of Integrated Communication, Sensing and Computation for Ubiquitous Internet of Things',
+         f'导师：{supervisor}<br>全域互连与网联智能研究中心（SC²I）<br>广东省通感算交叉融合泛在物联网重点实验室')),
+      ('2020 – 2023',t('Nanjing University of Aeronautics and Astronautics','南京航空航天大学'),t('Master’s in Software Engineering','软件工程硕士'),''),
+      ('2016 – 2020',t('Henan University','河南大学'),t('Bachelor’s in Network Engineering','网络工程学士'),''),
+      ('2018 – 2019',t('Yuan Ze University','元智大学'),t('Exchange in Information Engineering','资讯工程专业交换生'),'')]
     jobs=[
-      ('2022 – 2024',t('NIO','蔚来汽车'),t('Speech algorithms · Beijing','语音算法 · 北京')),
-      ('2021',t('Tencent AI Lab','腾讯 AI Lab'),t('Speech algorithm intern · Shenzhen','语音算法实习生 · 深圳'))]
+      ('2022 – 2024',t('NIO','蔚来汽车'),t('Speech algorithms · Beijing','语音算法 · 北京'),
+       t('I improved multichannel speech separation to raise wake-word detection by 5% and deployed echo suppression and audiovisual voice activity detection in the NIO ET5 2.2 release.',
+         '改进车载多通道语音分离模型，将唤醒率提升 5%，并在蔚来 ET5 2.2 上线声学回声抑制和音视频融合语音活动检测模块。')),
+      ('2021',t('Tencent AI Lab','腾讯 AI Lab'),t('Speech algorithm intern · Shenzhen','语音算法实习生 · 深圳'),
+       t('I improved speaker embeddings with SFace loss, mixture-of-experts models and dynamic pruning as part of the team that placed third in the VoxSRC 2021 speaker diarization track (Track 4).',
+         '采用 SFace 损失、混合专家模型与动态剪枝改进声纹识别模型，所在团队获 VoxSRC 2021 说话人分段聚类赛道（Track 4）第三名。'))]
+    service=t('I review for IEEE Transactions on Wireless Communications (TWC), AAAI, and ICRA.',
+              '担任 IEEE Transactions on Wireless Communications（TWC）、AAAI 和 ICRA 审稿人。')
     def timeline(rows):
-        return ''.join(f'<div class="row"><time>{date}</time><div><h3 class="role">{org}</h3><p>{role}</p></div></div>' for date,org,role in rows)
+        return ''.join(f'<div class="row"><time>{date}</time><div><h3 class="role">{org}</h3><p>{role}</p>'
+                       + (f'<p class="note">{detail}</p>' if detail else '') + '</div></div>'
+                       for date,org,role,detail in rows)
     return f'''<!doctype html>
 <html lang="{lang}">
 <head>
@@ -138,7 +165,8 @@ def build(zh):
 </div>
 <section id="experience" aria-label="{exp}"><div class="wrap bio">
  <div><h2>{t('Education','教育经历')}</h2>{timeline(records)}</div>
- <div><h2>{t('Industry experience','工作与实习经历')}</h2>{timeline(jobs)}</div>
+ <div><h2>{t('Industry experience','工作与实习经历')}</h2>{timeline(jobs)}
+  <div class="service"><h3 class="role">{t('Academic service','学术服务')}</h3><p>{service}</p></div></div>
 </div></section>
 <section id="publications"><div class="wrap">
  <div class="heading"><h2>{t('Publications & manuscripts','论文与稿件')}</h2>
@@ -150,8 +178,8 @@ def build(zh):
  <small>* {t('Corresponding author','通讯作者')}</small>
 </div></section>
 <section id="research"><div class="wrap">
-  <div class="heading"><h2>{t('Research projects','研究项目')}</h2><div class="switch" aria-label="{research}">{controls}</div></div>
-  <div class="projects" aria-live="polite">{panels}</div>
+  <h2>{t('Research projects','研究项目')}</h2>
+  {''.join(sections)}
 </div></section>
 </main>
 <footer id="contact"><div class="wrap"><a href="mailto:{mail}">{mail}</a><div class="links">{link(pdfs[0],'English CV')}{link(pdfs[1],'中文简历')}<a href="#top">{t('Back to top','返回顶部')} ↑</a></div></div></footer>

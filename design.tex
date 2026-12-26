@@ -40,24 +40,27 @@
   \vspace{5pt}{\sml\href{mailto:\mail}{\mail}\sep\href{mailto:\personal}{\personal}\hfill
      \href{\scholar}{Google Scholar}\sep\href{\github}{GitHub}\par}}
 \newcommand{\sect}[1]{%
-  \par\addvspace{12pt}{\fontsize{15}{18}\selectfont\bfseries\color{navy}#1\par}%
+  \par\addvspace{10pt}{\fontsize{15}{18}\selectfont\bfseries\color{navy}#1\par}%
   \nobreak\vspace{2pt}{\color{rulecolor}\hrule height .45pt}\nobreak\vspace{6pt}}
 \newcommand{\rec}[3]{%
   \par\addvspace{5pt}{\bfseries\color{navy}#1\hfill{\sml\mdseries\color{muted}#2}\par}
   \nobreak{\fontsize{10.6}{13.2}\selectfont #3\par}}
 \newcommand{\lineitem}[2]{\par #1\hfill{\sml\color{muted}#2}\par}
-\newcommand{\work}[3]{\par\addvspace{9pt}{\bfseries\color{navy}\fontsize{11.8}{14}\selectfont
+\newcommand{\work}[3]{\par\addvspace{8pt}{\bfseries\color{navy}\fontsize{11.8}{14}\selectfont
   #1\hfill{\sml\mdseries\color{muted}#2}\par}
   \nobreak\vspace{2pt}#3\par}
+\newcommand{\supervisor}[1]{\href{https://facultyprofiles.hkust-gz.edu.cn/faculty-personal-page/ZHENG-Xinhu/xinhuzheng}{#1}}
+\newcommand{\ruapaper}[1]{\href{https://arxiv.org/abs/2612.20497}{#1}}
 \newcommand{\me}{\textbf{Yiming Zhao}}
-\newcommand{\paper}[5]{%
+\newcommand{\paper}[6]{%
   \par\addvspace{6.5pt}\begingroup
   \raggedright\leftskip=.078\linewidth\fontsize{10.45}{13.1}\selectfont
   \noindent\llap{\makebox[.078\linewidth][l]{{\sml\color{muted}#1}}}%
   {\bfseries\color{navy}#4}\par
   {\fontsize{10.3}{12.5}\selectfont #5\par}
   {\fontsize{10.3}{12.5}\selectfont\itshape\color{muted}%
-   \if\relax\detokenize{#3}\relax #2\else\href{#3}{#2}\fi\par}\endgroup}
+   \if\relax\detokenize{#3}\relax #2\else\href{#3}{#2}\fi%
+   \if\relax\detokenize{#6}\relax\else\sep{\sml\upshape #6}\fi\par}\endgroup}
 \newcommand{\skill}[2]{\par\addvspace{2pt}\noindent\makebox[0.208\linewidth][l]{{\bfseries\color{navy}#1}}\parbox[t]{0.792\linewidth}{\raggedright #2}\par}
 \newcommand{\links}[1]{{\sml #1}}
 \newcommand{\mar}{H\textsuperscript{2}MAR}

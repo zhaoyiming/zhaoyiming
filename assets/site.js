@@ -3,40 +3,35 @@ const $ = selector => document.querySelector(selector);
 const all = selector => [...document.querySelectorAll(selector)];
 const zh = document.documentElement.lang === "zh-CN";
 const film = $("#film"), video = $("video"), cite = $("#citation");
-const projectNames = all("[data-project]").map(button => button.dataset.project);
 
-function showProject(id) {
-  if (!projectNames.includes(id)) id = projectNames[0];
-  for (const item of all(".project")) item.hidden = item.id !== id;
-  for (const b of all("[data-project]")) b.setAttribute("aria-pressed", b.dataset.project === id);
-}
 function filterPapers(mode) {
   for (const item of all("[data-status]")) item.hidden = mode !== "all" && item.dataset.status !== mode;
   for (const b of all("[data-filter]")) b.setAttribute("aria-pressed", b.dataset.filter === mode);
 }
 function readHash() {
   const target = location.hash.slice(1);
-  if (projectNames.includes(target)) {
-    showProject(target);
-    $("#research").scrollIntoView({behavior:"instant"});
-  }
   if (target === "sqrcf-paper") filterPapers("submitted");
   else if (target.startsWith("paper-")) filterPapers("all");
 }
-document.documentElement.classList.add("enhanced");
-showProject(location.hash.slice(1));
 readHash();
 window.addEventListener("hashchange", readHash);
-for (const b of all("[data-project]")) b.onclick = () => {
-  showProject(b.dataset.project);
-  history.replaceState(null, "", "#" + b.dataset.project);
-};
 for (const b of all("[data-filter]")) b.onclick = () => filterPapers(b.dataset.filter);
 $('a[href="#sqrcf-paper"]').onclick = () => filterPapers("submitted");
 $("#language").addEventListener("click", event => {
-  const active = $("nav [aria-current]");
-  const anchor = scrollY < 100 ? "" : active?.hash || location.hash;
-  event.currentTarget.hash = anchor === "#research" ? $("[data-project][aria-pressed=true]").dataset.project : anchor;
+  // Preserve the visible project, including links to the second row and mobile cards.
+  const anchor = scrollY < 100 ? "" : $("nav [aria-current]")?.hash || location.hash;
+  const researchTop = $("#research").getBoundingClientRect().top;
+  if (anchor !== "#research" && researchTop > 160) {
+    event.currentTarget.hash = anchor;
+    return;
+  }
+  const visible = all(".project").filter(el => {
+    const rect = el.getBoundingClientRect();
+    return rect.bottom > 124 && rect.top < innerHeight;
+  });
+  const target = visible.find(el => "#" + el.id === location.hash) ||
+                 visible.find(el => el.getBoundingClientRect().top < 160 && el.getBoundingClientRect().bottom > 220);
+  event.currentTarget.hash = target ? "#" + target.id : "#research";
 });
 for (const a of all(".play")) a.onclick = event => {
   if (!film.showModal || event.ctrlKey || event.metaKey) return;

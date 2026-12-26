@@ -8,11 +8,12 @@
 \input{design}
 \begin{document}
 \hero{Yiming Zhao}{赵一鸣}{PhD student at The Hong Kong University of Science and Technology (Guangzhou)}
-{UAV navigation, radar-camera fusion and risk assessment for low-altitude flights.}
+{Low-altitude intelligence and embodied AI for UAV perception, navigation and decision-making.}
 {\href{\site}{Academic homepage}}
 \sect{Education}
 \rec{The Hong Kong University of Science and Technology (Guangzhou)}{Sep 2024 -- present}
-{PhD student in Internet of Things \sep Guangzhou, China}
+{PhD student in Internet of Things \sep Supervisor: \supervisor{Prof. Xinhu Zheng} \sep SC\textsuperscript{2}I Center\par
+Guangdong Provincial Key Laboratory of Integrated Communication, Sensing and Computation for Ubiquitous Internet of Things}
 \rec{Nanjing University of Aeronautics and Astronautics}{Sep 2020 -- Apr 2023}
 {Master's in Software Engineering \sep Admitted by recommendation \sep GPA 3.71/4.00}
 \rec{Henan University}{Sep 2016 -- Jun 2020}
@@ -21,26 +22,30 @@
 {Exchange student in Information Engineering}
 \sect{Publications \& technical reports}
 \input{papers}
+\sect{Academic service}
+Reviewer for \textit{IEEE Transactions on Wireless Communications} (TWC), AAAI and ICRA.
 
-\newpage\fontsize{11}{15.5}\selectfont
-\sect{Research experience}
-\work{\mar{} \textnormal{\enspace\textperiodcentered\enspace}UAV risk assessment and early warning}{Ongoing research}
-{Developed a system that combines aircraft tracks with flight permissions and mission context. A fast model evaluates motion as each frame arrives. A language model then checks whether the situation warrants a different risk level.\par
-Across eight contexts and 8,921 annotated decisions, the 4B model achieved \textbf{\mbox{86.92\% macro-F1}} in offline risk classification.}
-\work{LightVLN \textnormal{\enspace\textperiodcentered\enspace}Onboard vision-and-language navigation}{Feb 2026 -- present}
-{Designed a navigation policy that stores each past frame in one token and reduces the current view from 256 to 32 tokens. A 0.5B language backbone guides the drone. OpenFly success rates reached \textbf{50.93\%} on Test-Seen and \textbf{36.14\%} on Test-Unseen. On AerialVLN-S Val-Seen the success rate was 25.83\%.\par
-Tested closed-loop navigation on a DJI M350 RTK with a Jetson Orin NX. Model inference ran at 14.61\,Hz and the hardware-in-the-loop system updated decisions at \textbf{11.13\,Hz}. \links{\href{\lvsite}{Demo}\sep\href{\github/LightVLN}{Code}}}
-\work{SQRCF-UAV \textnormal{\enspace\textperiodcentered\enspace}Streaming 3D UAV detection}{Oct 2025 -- Jun 2026}
-{Reused object queries across consecutive radar and camera frames to track position and velocity. In offline server tests the detector reached \textbf{88.44\% mAP}. The online prototype averaged \textbf{95\,ms} of system latency per time step.}
+\newpage\fontsize{11}{14.6}\selectfont
+\sect{Low-altitude perception and early warning}
 \work{SRCF-UAV \textnormal{\enspace\textperiodcentered\enspace}Sparse radar-camera fusion}{Jun 2024 -- Sep 2025}
-{Built a synchronized radar, camera and RTK platform and released a dataset with over 20,000 UAV instances. Used radar returns and image proposals to initialize sparse queries. The ICRA experiments achieved up to \textbf{91.65\%~mAP} and inference times as low as \textbf{17\,ms}. \links{\href{\ghdata}{Dataset}\sep\href{\github/SRCF-UAV}{Code and weights}}}
-\work{UltraSnoop \textnormal{\enspace\textperiodcentered\enspace}Acoustic sensing}{Oct 2020 -- Oct 2022}
-{Used reflections of ultrasonic chirps from a phone to locate keystrokes without training a model for each keyboard or fixing the phone in one position.}
-\sect{Industry experience}
+{Built a synchronized radar, camera and RTK platform for Phase I of HKUST(GZ)'s low-altitude economy project with Asmote. Released a dataset with over 20,000 UAV instances. Used radar returns and image proposals to initialize sparse queries for 3D detection. In the ICRA paper, mAP reached \textbf{91.65\%} and inference took as little as \textbf{17\,ms}. \links{\href{\ghdata}{Dataset}\sep\href{\github/SRCF-UAV}{Code and weights}}}
+\work{SQRCF-UAV \textnormal{\enspace\textperiodcentered\enspace}Streaming 3D UAV detection}{Oct 2025 -- Jun 2026}
+{Reused object queries across consecutive radar and camera frames to estimate position and velocity. The detector achieved \textbf{88.44\% mAP} offline. The online prototype averaged \textbf{95\,ms} of system latency per step.}
+\work{\mar{} \textnormal{\enspace\textperiodcentered\enspace}UAV risk assessment and early warning}{Ongoing research}
+{Combined frame-by-frame motion analysis with a language model that interprets flight permissions and mission constraints. In offline tests on 8,921 annotated decisions across eight scenarios, the 4B model achieved \textbf{86.92\% macro-F1} for risk classification.}
+\sect{Embodied AI and aerial navigation}
+\work{LightVLN \textnormal{\enspace\textperiodcentered\enspace}Onboard vision-and-language navigation}{Feb 2026 -- present}
+{Designed a policy that encodes each past view in one token and compresses the current view from 256 to 32 tokens. With a 0.5B language backbone, it achieved \textbf{50.93\%} success on OpenFly Test-Seen, \textbf{36.14\%} on Test-Unseen and 25.83\% on AerialVLN-S Val-Seen.\par
+Tested the policy on a DJI M350 RTK with a Jetson Orin NX. Inference ran at 14.61\,Hz and the hardware-in-the-loop system updated decisions at \textbf{11.13\,Hz}. \links{\href{\lvsite}{Demo}\sep\href{\github/LightVLN}{Code}}}
+\work{RUA \textnormal{\enspace\textperiodcentered\enspace}Decision-making for aerial navigation}{Ongoing research}
+{Adapting the \ruapaper{Nav-RUA} robot-use agent to aerial navigation. The agent uses instruction segments, visual observations and previous actions to decide when to turn or slow down near the destination.}
+\sect{Other research and industry experience}
+\work{UltraSnoop \textnormal{\enspace\textperiodcentered\enspace}Ultrasonic sensing}{Oct 2020 -- Oct 2022}
+{Located keystrokes with phone-based sonar without fixed placement or keyboard-specific training.}
 \work{NIO \textnormal{\enspace\textperiodcentered\enspace}Speech Algorithms, Beijing}{Jun 2022 -- May 2024}
-{Built a speech dataset for cars and improved multichannel separation, raising the wake-word detection rate by \textbf{5\%}. Developed echo suppression and audiovisual voice activity detection for the NIO ET5 2.2 release. Trained Qwen decoders for multilingual speech recognition.}
+{Improved multichannel speech separation to raise wake-word detection by \textbf{5\%} and deployed echo suppression and audiovisual voice activity detection in the NIO ET5 2.2 release.}
 \work{Tencent AI Lab \textnormal{\enspace\textperiodcentered\enspace}Speech Algorithm Intern, Shenzhen}{May -- Nov 2021}
-{Improved speaker embeddings using SFace loss, mixture-of-experts models and dynamic pruning. Our team placed \textbf{third in Track 4} of the VoxSRC 2021 speaker diarization challenge.}
+{Improved speaker embeddings with SFace loss, mixture-of-experts models and dynamic pruning as part of the team that placed \textbf{third} in the VoxSRC 2021 speaker diarization track (Track 4).}
 \sect{Honors \& skills}
 \lineitem{Outstanding Graduate and Research Excellence, postgraduate studies}{2023}
 \lineitem{Tencent Hornbill Elite Talent Program}{2021}

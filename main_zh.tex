@@ -8,11 +8,12 @@
 \input{design}
 \begin{document}
 \hero{赵一鸣}{Yiming Zhao}{香港科技大学（广州）\sep 物联网学域博士研究生}
-{无人机视觉语言导航、雷达与相机融合、飞行风险评估与预警}
+{研究方向为低空智能与具身智能，聚焦无人机多模态感知、视觉语言导航与自主决策}
 {\href{\site zh.html}{科研主页}}
 \sect{教育经历}
 \rec{香港科技大学（广州）}{2024 年 9 月 -- 至今}
-{物联网学域，博士研究生 \sep 中国广州}
+{物联网学域博士研究生 \sep 导师：\supervisor{郑心湖教授}\par
+全域互连与网联智能研究中心（SC\textsuperscript{2}I）\sep 广东省通感算交叉融合泛在物联网重点实验室}
 \rec{南京航空航天大学}{2020 年 9 月 -- 2023 年 4 月}
 {计算机科学学院，软件工程硕士 \sep 推荐免试 \sep GPA 3.71/4.00}
 \rec{河南大学}{2016 年 9 月 -- 2020 年 6 月}
@@ -21,26 +22,30 @@
 {资讯学院，资讯工程专业本科交换生}
 \sect{已发表论文与技术报告}
 \input{papers}
+\sect{学术服务}
+担任 IEEE Transactions on Wireless Communications（TWC）、AAAI 和 ICRA 审稿人。
 
-\newpage\fontsize{11}{16.2}\selectfont
-\sect{科研经历}
-\work{\mar{} \textnormal{\enspace\textperiodcentered\enspace}无人机风险评估与预警}{在研}
-{将雷达与相机观测到的飞行轨迹同飞行授权、任务要求结合。快速模型逐帧分析飞行行为，大语言模型异步结合上下文，判断是否需要调整风险等级。\par
-在涵盖 8 种情境、8,921 条标注决策的离线评测中，4B 模型的风险分类宏平均 F1 达到 \textbf{86.92\%}。}
-\work{LightVLN \textnormal{\enspace\textperiodcentered\enspace}机载视觉语言导航}{2026 年 2 月 -- 至今}
-{设计基于 0.5B 语言骨干的导航策略。每帧历史观测只保留 1 个视觉词元，当前视图从 256 个词元压缩到 32 个。在 OpenFly 的 Test-Seen 和 Test-Unseen 上，导航成功率分别达到 \textbf{50.93\%} 和 \textbf{36.14\%}，在 AerialVLN-S 的 Val-Seen 上达到 25.83\%。\par
-在搭载 Jetson Orin NX 的大疆 M350 RTK 上完成闭环硬件在环验证。模型推理频率为 14.61\,Hz，端到端决策更新频率为 \textbf{11.13\,Hz}。\links{\href{\lvsite}{项目演示}\sep\href{\github/LightVLN}{代码}}}
-\work{SQRCF-UAV \textnormal{\enspace\textperiodcentered\enspace}流式无人机三维检测}{2025 年 10 月 -- 2026 年 6 月}
-{在连续的雷达和相机观测之间传递目标查询，跟踪无人机的位置与速度。服务器离线测试的 mAP 为 \textbf{88.44\%}。在线原型系统每个时间步的平均系统延迟为 \textbf{95\,ms}。}
+\newpage\fontsize{11}{16}\selectfont
+\sect{低空感知与风险预警}
 \work{SRCF-UAV \textnormal{\enspace\textperiodcentered\enspace}稀疏雷达与相机融合}{2024 年 6 月 -- 2025 年 9 月}
-{搭建雷达、相机与 RTK 同步采集平台，公开包含超过 2 万个无人机实例的厘米级定位数据集。利用雷达回波和图像候选框初始化稀疏查询。ICRA 论文实验中，mAP 最高为 \textbf{91.65\%}，单次推理延迟最低为 \textbf{17\,ms}。\links{\href{\ghdata}{数据集}\sep\href{\github/SRCF-UAV}{代码与权重}}}
+{参与香港科技大学（广州）与智慧尘埃（Asmote）合作的低空经济项目一期，搭建雷达、相机与 RTK 同步采集平台，公开包含超过 2 万个无人机实例的厘米级定位数据集。利用雷达回波和图像候选框初始化稀疏查询。ICRA 论文实验中，mAP 最高为 \textbf{91.65\%}，单次推理延迟最低为 \textbf{17\,ms}。\links{\href{\ghdata}{数据集}\sep\href{\github/SRCF-UAV}{代码与权重}}}
+\work{SQRCF-UAV \textnormal{\enspace\textperiodcentered\enspace}流式无人机三维检测}{2025 年 10 月 -- 2026 年 6 月}
+{在连续的雷达和相机观测之间传递目标查询，估计无人机的位置和速度。服务器离线测试的 mAP 为 \textbf{88.44\%}，在线原型每个时间步的平均系统延迟为 \textbf{95\,ms}。}
+\work{\mar{} \textnormal{\enspace\textperiodcentered\enspace}无人机风险评估与预警}{在研}
+{快速模型逐帧分析飞行轨迹，大语言模型结合飞行授权与任务要求，判断是否需要调整风险等级。在涵盖 8 种情境、8,921 条标注决策的离线评测中，4B 模型的风险分类宏平均 F1 达到 \textbf{86.92\%}。}
+\sect{具身智能与无人机导航}
+\work{LightVLN \textnormal{\enspace\textperiodcentered\enspace}机载视觉语言导航}{2026 年 2 月 -- 至今}
+{设计基于 0.5B 语言骨干的导航策略，用 1 个视觉词元记录每帧历史观测，将当前视图从 256 个词元压缩到 32 个。在 OpenFly 的 Test-Seen 和 Test-Unseen 上，导航成功率分别达到 \textbf{50.93\%} 和 \textbf{36.14\%}，在 AerialVLN-S Val-Seen 上达到 25.83\%。\par
+在搭载 Jetson Orin NX 的大疆 M350 RTK 上完成闭环硬件在环验证。模型推理频率为 14.61\,Hz，端到端决策更新频率为 \textbf{11.13\,Hz}。\links{\href{\lvsite}{项目演示}\sep\href{\github/LightVLN}{代码}}}
+\work{RUA \textnormal{\enspace\textperiodcentered\enspace}无人机导航决策}{在研}
+{将 \ruapaper{Nav-RUA} 适配到无人机导航任务，结合分段指令、视觉观测与已执行的动作，研究无人机何时转向、何时继续飞行，以及如何在目标位置及时停下。}
+\sect{其他研究与行业经历}
 \work{UltraSnoop \textnormal{\enspace\textperiodcentered\enspace}超声声学感知}{2020 年 10 月 -- 2022 年 10 月}
-{利用手机发出的超声啁啾信号及击键反射信号定位按键。该方法无需针对键盘训练模型，也无需固定手机的摆放位置。}
-\sect{工作与实习经历}
+{利用手机发出的超声啁啾信号及其反射信号定位按键，无需针对键盘训练模型或固定手机位置。}
 \work{蔚来汽车 \textnormal{\enspace\textperiodcentered\enspace}语音算法，北京}{2022 年 6 月 -- 2024 年 5 月}
-{构建车载语音增强数据集，改进多通道语音分离模型，将唤醒率提升 \textbf{5\%}。开发车端声学回声抑制和音视频融合语音活动检测模块，均已在蔚来 ET5 2.2 上线。基于 Qwen 训练多语言语音识别解码器。}
+{改进车载多通道语音分离模型，将唤醒率提升 \textbf{5\%}，并在蔚来 ET5 2.2 上线声学回声抑制和音视频融合语音活动检测模块。}
 \work{腾讯 AI Lab \textnormal{\enspace\textperiodcentered\enspace}语音算法实习生，深圳}{2021 年 5 月 -- 2021 年 11 月}
-{将 SFace 损失、混合专家模型和动态剪枝用于声纹识别。团队在 VoxSRC 2021 说话人分段聚类任务（Track 4）中获得\textbf{第三名}。}
+{采用 SFace 损失、混合专家模型与动态剪枝改进声纹识别模型，所在团队获 VoxSRC 2021 说话人分段聚类赛道（Track 4）\textbf{第三名}。}
 \sect{荣誉与技能}
 \lineitem{研究生阶段优秀毕业生、科研先进个人}{2023 年}
 \lineitem{腾讯犀鸟精英人才计划}{2021 年}

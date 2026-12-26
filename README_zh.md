@@ -1,6 +1,6 @@
 # 赵一鸣 · Yiming Zhao
 
-研究方向包括无人机视觉语言导航、基于雷达与相机融合的无人机三维检测，以及低空飞行风险评估。
+研究方向为低空智能与具身智能，聚焦无人机多模态感知、视觉语言导航与自主决策。
 
 **目前正在寻找无人机自主系统、具身智能等方向的博士后岗位或科研实习机会。**
 
@@ -8,10 +8,10 @@
 
 ## 近期论文
 
-- **2026 年 10 月** · [LightVLN](https://arxiv.org/abs/2610.05024) · 发布预印本，已投稿至 ICRA 2027
-- **2026 年 10 月** · [Sensing in Low-altitude Wireless Networks](https://doi.org/10.1109/MCOM.001.2600143) · 发表于 IEEE Communications Magazine
-- **2026 年 9 月** · [SRCF-UAV](https://doi.org/10.1109/ICRA57385.2026.11696672) · ICRA 2026 论文收录于 IEEE Xplore
-- **2026 年 9 月** · [SQRCF-UAV](https://zhaoyiming.github.io/research-cv/zh.html#sqrcf-paper) · 投稿至 ICRA 2027
+- **2026 年 10 月** · [LightVLN](https://arxiv.org/abs/2610.05024) · 发布预印本，已投稿至 ICRA 2027（CCF-B）
+- **2026 年 10 月** · [Sensing in Low-altitude Wireless Networks](https://doi.org/10.1109/MCOM.001.2600143) · 发表于 IEEE Communications Magazine（2024 年影响因子 8.2）
+- **2026 年 9 月** · [SRCF-UAV](https://doi.org/10.1109/ICRA57385.2026.11696672) · ICRA 2026（CCF-B）论文收录于 IEEE Xplore
+- **2026 年 9 月** · [SQRCF-UAV](https://zhaoyiming.github.io/research-cv/zh.html#sqrcf-paper) · 投稿至 ICRA 2027（CCF-B）
 
 [全部论文与稿件](https://zhaoyiming.github.io/research-cv/zh.html#publications) · [研究项目](https://zhaoyiming.github.io/research-cv/zh.html#research) · [LightVLN 飞行演示](https://zhaoyiming.github.io/research-cv/assets/lightvln.mp4) · [SRCF-UAV 数据集](https://huggingface.co/datasets/mingmingmo/SRCF-UAV)
 
