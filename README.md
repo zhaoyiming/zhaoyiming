@@ -1,15 +1,28 @@
-<a href="https://zhaoyiming.github.io/research-cv/"><img align="right" width="28%" src="https://raw.githubusercontent.com/zhaoyiming/research-cv/main/assets/campus.png" alt="LightVLN campus model"></a>
-
 ## Yiming Zhao · 赵一鸣
 
-I’m a PhD student at **HKUST (Guangzhou)**. I study how drones follow language instructions and how ground sensors detect aircraft and assess flight risk.
+My research focuses on aerial vision-and-language navigation, radar–camera fusion for 3D UAV detection, and risk assessment in low-altitude airspace.
 
-**[Academic homepage](https://zhaoyiming.github.io/research-cv/)** · **[中文主页](https://zhaoyiming.github.io/research-cv/zh.html)** · [English CV](https://zhaoyiming.github.io/research-cv/Yiming_Zhao_CV_EN.pdf) · [中文简历](https://zhaoyiming.github.io/research-cv/赵一鸣_CV_CN.pdf)
+**I am seeking postdoctoral positions and research internships in UAV autonomy, embodied AI, and related areas.**
 
-<br clear="right">
+**[Academic homepage](https://zhaoyiming.github.io/research-cv/)** · **[中文主页](https://zhaoyiming.github.io/research-cv/zh.html)** · [English CV](https://zhaoyiming.github.io/research-cv/Yiming_Zhao_CV_EN.pdf) · [中文简历](https://zhaoyiming.github.io/research-cv/赵一鸣_CV_CN.pdf) · [Google Scholar](https://scholar.google.com/citations?user=BeujiMAAAAAJ) · [Email](mailto:yzhao517@connect.hkust-gz.edu.cn)
 
-[**LightVLN**](https://github.com/zhaoyiming/LightVLN) · Onboard vision-and-language navigation · [Paper](https://arxiv.org/abs/2610.05024) · [Flight demo](https://zhaoyiming.github.io/research-cv/assets/lightvln.mp4)
+### Education and experience
 
-[**SRCF-UAV**](https://github.com/zhaoyiming/SRCF-UAV) · 3D UAV detection with radar and cameras · [ICRA 2026](https://doi.org/10.1109/ICRA57385.2026.11696672) · [Dataset](https://huggingface.co/datasets/mingmingmo/SRCF-UAV)
+| Period | Institution | Role |
+| :--- | :--- | :--- |
+| 2024 – present | HKUST (Guangzhou) | PhD student in Internet of Things |
+| 2022 – 2024 | NIO | Speech algorithms |
+| 2021 | Tencent AI Lab | Speech algorithm intern |
+| 2020 – 2023 | Nanjing University of Aeronautics and Astronautics | Master’s in Software Engineering |
+| 2016 – 2020 | Henan University | Bachelor’s in Network Engineering |
 
-[Research projects](https://zhaoyiming.github.io/research-cv/#research)　·　[Publications](https://zhaoyiming.github.io/research-cv/#publications)　·　[Google Scholar](https://scholar.google.com/citations?user=BeujiMAAAAAJ)　·　[Email](mailto:yzhao517@connect.hkust-gz.edu.cn)
+**Academic service** · Reviewer for ICRA 2027
+
+### Recent papers
+
+- **Oct 2026** · [LightVLN](https://arxiv.org/abs/2610.05024) · Preprint, submitted to ICRA 2027
+- **Oct 2026** · [Sensing in Low-altitude Wireless Networks](https://doi.org/10.1109/MCOM.001.2600143) · IEEE Communications Magazine
+- **Sep 2026** · [SRCF-UAV](https://doi.org/10.1109/ICRA57385.2026.11696672) · ICRA 2026, added to IEEE Xplore
+- **Sep 2026** · [SQRCF-UAV](https://zhaoyiming.github.io/research-cv/#sqrcf-paper) · Submitted to ICRA 2027
+
+[All publications and manuscripts](https://zhaoyiming.github.io/research-cv/#publications) · [Research projects](https://zhaoyiming.github.io/research-cv/#research)
