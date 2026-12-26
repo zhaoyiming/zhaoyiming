@@ -9,7 +9,7 @@ My research focuses on low-altitude intelligence and embodied AI. I study multim
 ### Recent papers
 
 - **Oct 2026** · [LightVLN](https://arxiv.org/abs/2610.05024) · Preprint, submitted to ICRA 2027 (CCF-B)
-- **Oct 2026** · [Sensing in Low-altitude Wireless Networks](https://doi.org/10.1109/MCOM.001.2600143) · IEEE Communications Magazine (2024 IF 8.2)
+- **Oct 2026** · [Sensing in Low-altitude Wireless Networks](https://doi.org/10.1109/MCOM.001.2600143) · IEEE Communications Magazine (2025 IF 8.4)
 - **Sep 2026** · [SRCF-UAV](https://doi.org/10.1109/ICRA57385.2026.11696672) · ICRA 2026 (CCF-B), added to IEEE Xplore
 - **Sep 2026** · [SQRCF-UAV](https://zhaoyiming.github.io/research-cv/#sqrcf-paper) · Submitted to ICRA 2027 (CCF-B)
 
