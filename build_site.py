@@ -29,14 +29,16 @@ def build(zh):
     lang=t("en","zh-CN")
     name=t('Yiming Zhao','赵一鸣')
     second=t('赵一鸣','Yiming Zhao')
-    title=name+' · '+t('UAV perception and navigation','无人机感知与导航')
-    bio=t('I study how drones follow language instructions, and how ground sensors detect aircraft and assess flight risk.',
-        '我研究无人机如何理解自然语言指令并自主导航，也关注地面系统如何融合雷达与相机观测，识别无人机并判断飞行风险。')
+    title=name+' · '+t('Academic CV','学术简历')
+    bio=t("My research focuses on aerial vision-and-language navigation, radar–camera fusion for 3D UAV detection, and risk assessment in low-altitude airspace.",
+          "研究方向包括无人机视觉语言导航、基于雷达与相机融合的无人机三维检测，以及低空飞行风险评估。")
+    availability=t("I am seeking postdoctoral positions and research internships in UAV autonomy, embodied AI, and related areas.",
+                   "目前正在寻找无人机自主系统、具身智能等方向的博士后岗位或科研实习机会。")
     institution=t('The Hong Kong University of Science and Technology (Guangzhou)','香港科技大学（广州）')
-    research=t('Research','研究')
+    research=t('Projects','项目')
     pubs=t('Publications','论文')
     exp=t('Experience','经历')
-    play=t('Watch flight demo','观看飞行演示')
+    play=t('Flight demo','飞行演示')
     video=f'<a class="play" href="assets/lightvln.mp4"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16"><path d="M3 1L15 8 3 15Z" fill="currentColor"/></svg>{play}</a>'
     download=t('Download CV','下载简历')
     navcv=f'<a class="download" href="{pdfs[zh]}" download>{download} <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 14v3h14v-3" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></a>'
@@ -67,12 +69,31 @@ def build(zh):
         controls+=f'<button data-project="{art}" aria-controls="{art}" aria-pressed="{str(i==0).lower()}">{project}</button>'
         facts=''.join(f'<div><dt>{caption}</dt><dd>{val}</dd></div>' for val,caption in metrics)
         actions=''.join(link(u,n) for u,n in urls)
+        if art=='navigation':
+            actions+=video
         panels+=f'''<article class="project" id="{art}">
-          <div class="figure"><img src="assets/{art}.svg" width="800" height="284" alt=""><dl>{facts}</dl></div>
+          <div class="figure"><img loading="lazy" src="assets/{art}.svg" width="800" height="284" alt=""><dl>{facts}</dl></div>
           <div class="detail"><h3><span>{project} · </span>{headline}</h3><p>{desc}</p><div class="links">{actions}</div></div>
         </article>'''
     entries=''
-    for i,(year,venue,url,paper,authors) in enumerate(papers):
+    # Use public paper events, never repository commits, for the web chronology.
+    # For equal months the exact event dates below break ties.
+    events = {
+        'LightVLN:': ('2026-10-04','Preprint','预印本'),
+        'Sensing in Low-altitude': ('2026-10-01','Published','期刊发表'),
+        'SRCF-UAV:': ('2026-09-30','IEEE Xplore','IEEE 收录'),
+        'SQRCF-UAV:': ('2026-09-15','Submitted','投稿'),
+        'UltraSnoop:': ('2023-11-22','Published','期刊发表'),
+        'Motion Gesture': ('2022-07-12','Published','期刊发表'),
+        'Tencent Speaker': ('2021-09-07','Workshop','研讨会报告'),
+    }
+    chronology=[]
+    for i, paper in enumerate(papers):
+        event, = [v for k,v in events.items() if paper[3].startswith(k)]
+        chronology.append((event[0],t(*event[1:]),i,paper))
+    for date,event,i,(year,venue,url,paper,authors) in sorted(chronology,reverse=True):
+        month=int(date[5:7])
+        stamp=t('Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()[month-1]+' '+date[:4],date[:4]+' 年 '+str(month)+' 月')
         submitted=venue==r'\submitted'
         key='submitted' if submitted else 'published'
         if submitted: venue=t('Submitted to ICRA 2027','已投稿至 ICRA 2027')
@@ -81,20 +102,20 @@ def build(zh):
         citation=f"{authors.replace('*','')}. {paper}. {venue}, {year}." + (f' {url}' if url else '')
         links=link(url,'arXiv' if submitted else ('DOI' if 'doi.org' in url else 'PDF')) if url else ''
         entries+=f'''<article data-status="{key}" id="{('sqrcf-paper' if i==6 else 'paper-'+str(i))}">
-          <time>{year}</time><div><h3 lang="en">{label}</h3><p class="authors" lang="en">{by}</p>
+          <div class="event"><time datetime="{date[:7]}">{stamp}</time><span>{event}</span></div><div class="entry"><h3 lang="en">{label}</h3><p class="authors" lang="en">{by}</p>
           <p class="venue">{venue}</p></div><div class="paper-actions">{links}
           <button data-cite="{escape(citation)}" aria-label="{t('Cite','引用')} {paper}">{t('Cite','引用')}</button></div></article>'''
     records=[
-      ('2024 — '+t('present','至今'),institution,t('PhD student, Internet of Things','物联网学域博士研究生')),
-      ('2020 — 2023',t('Nanjing University of Aeronautics and Astronautics','南京航空航天大学'),t('Master’s in Software Engineering','软件工程硕士')),
-      ('2016 — 2020',t('Henan University','河南大学'),t('Bachelor’s in Network Engineering','网络工程学士')),
-      ('2018 — 2019',t('Yuan Ze University','元智大学'),t('Exchange in Information Engineering','资讯工程专业交换生'))]
+      ('2024 – '+t('present','至今'),institution,t('PhD student, Internet of Things','物联网学域博士研究生')),
+      ('2020 – 2023',t('Nanjing University of Aeronautics and Astronautics','南京航空航天大学'),t('Master’s in Software Engineering','软件工程硕士')),
+      ('2016 – 2020',t('Henan University','河南大学'),t('Bachelor’s in Network Engineering','网络工程学士')),
+      ('2018 – 2019',t('Yuan Ze University','元智大学'),t('Exchange in Information Engineering','资讯工程专业交换生'))]
     jobs=[
-      ('2022 — 2024',t('NIO','蔚来汽车'),t('Speech algorithms · Beijing','语音算法 · 北京')),
-      ('2021',t('Tencent AI Lab','腾讯 AI Lab'),t('Speech algorithm intern · Shenzhen','语音算法实习生 · 深圳')),
-      ('ICRA 2027',t('Academic service','学术服务'),t('Reviewer, IEEE International Conference on Robotics and Automation','IEEE 国际机器人与自动化会议审稿人'))]
+      ('2022 – 2024',t('NIO','蔚来汽车'),t('Speech algorithms · Beijing','语音算法 · 北京')),
+      ('2021',t('Tencent AI Lab','腾讯 AI Lab'),t('Speech algorithm intern · Shenzhen','语音算法实习生 · 深圳'))]
+    service=[('2026',t('ICRA 2027 reviewer','ICRA 2027 审稿人'),t('IEEE International Conference on Robotics and Automation','IEEE 国际机器人与自动化会议'))]
     def timeline(rows):
-        return ''.join(f'<div><time>{date}</time><h4>{org}</h4><p>{role}</p></div>' for date,org,role in rows)
+        return ''.join(f'<div class="row"><time>{date}</time><div><h3 class="role">{org}</h3><p>{role}</p></div></div>' for date,org,role in rows)
     return f'''<!doctype html>
 <html lang="{lang}">
 <head>
@@ -102,26 +123,24 @@ def build(zh):
 <title>{title}</title><meta name="description" content="{bio}">
 <link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="assets/site.css">
 <link rel="alternate" hreflang="en" href="{site}"><link rel="alternate" hreflang="zh-CN" href="{site}zh.html">
-<meta property="og:title" content="{title}"><meta property="og:image" content="{site}assets/campus.png">
+<meta property="og:title" content="{title}"><meta property="og:description" content="{bio} {availability}">
 <script defer src="assets/site.js"></script>
 </head>
 <body id="top">
-<header><div class="wrap"><a class="brand" href="#top">{name}</a>
-<nav><a href="#research">{research}</a><a href="#publications">{pubs}</a><a href="#experience">{exp}</a></nav>
+<header><div class="wrap"><a class="brand" href="#top" aria-label="{name}"><img src="assets/favicon.svg" width="27" height="27" alt=""><span>{t('Curriculum vitae','学术简历')}</span></a>
+<nav><a href="#experience">{exp}</a><a href="#publications">{pubs}</a><a href="#research">{research}</a></nav>
 <div class="tools"><a id="language" lang="{t('zh-CN','en')}" href="{pages[1-zh]}">{t('中文','English')}</a>{navcv}</div></div></header>
 <main>
 <div class="wrap intro">
-  <div><div class="eyebrow">{t('PhD student &nbsp; / &nbsp; HKUST(GZ)','香港科技大学（广州） &nbsp; / &nbsp; 博士研究生')}</div>
-    <h1>{name} <span lang="{t('zh-CN','en')}">{second}</span></h1>
-    <p>{bio}</p><p class="affiliation">{t('I’m a PhD student in Internet of Things at the Hong Kong University of Science and Technology (Guangzhou).','我在香港科技大学（广州）物联网学域攻读博士学位，曾在蔚来汽车和腾讯 AI Lab 从事语音算法研究。')}</p>
-    <div class="links"><a href="mailto:{mail}">{t('Email','邮箱')}</a>{link(scholar,'Google Scholar')}{link(github,'GitHub')}</div>
-  </div>
-  <figure><a class="preview" href="assets/lightvln.mp4" aria-label="{play}"><img src="assets/campus.png" width="1586" height="992" alt="{t('Reconstructed campus used for LightVLN navigation tests','用于 LightVLN 导航实验的三维校园重建模型')}"></a>
-  <figcaption>{video}<span>LightVLN &nbsp; · &nbsp; 0:33</span></figcaption></figure>
+ <div class="identity"><h1>{name} <span lang="{t('zh-CN','en')}">{second}</span></h1>
+  <div class="links"><a href="mailto:{mail}">{t('Email','邮箱')}</a>{link(scholar,'Google Scholar')}{link(github,'GitHub')}</div>
+ </div>
+ <div class="summary"><p>{bio}</p><p class="availability">{availability}</p></div>
 </div>
-<section id="research"><div class="wrap">
-  <div class="heading"><h2>{t('Selected research','代表性研究')}</h2><div class="switch" aria-label="{research}">{controls}</div></div>
-  <div class="projects" aria-live="polite">{panels}</div>
+<section id="experience" aria-label="{exp}"><div class="wrap bio">
+ <div><h2>{t('Education','教育经历')}</h2>{timeline(records)}</div>
+ <div><h2>{t('Industry experience','工作与实习经历')}</h2>{timeline(jobs)}
+ <h2>{t('Academic service','学术服务')}</h2>{timeline(service)}</div>
 </div></section>
 <section id="publications"><div class="wrap">
  <div class="heading"><h2>{t('Publications & manuscripts','论文与稿件')}</h2>
@@ -132,11 +151,12 @@ def build(zh):
  <div class="papers">{entries}</div>
  <small>* {t('Corresponding author','通讯作者')}</small>
 </div></section>
-<section id="experience"><div class="wrap"><div class="heading"><h2>{t('Background','个人经历')}</h2><div class="links">{link(pdfs[0],'English CV')}{link(pdfs[1],'中文简历')}</div></div>
- <div class="bio"><div><h3>{t('Education','教育经历')}</h3>{timeline(records)}</div>
- <div><h3>{t('Work & service','工作与学术服务')}</h3>{timeline(jobs)}</div></div></div></section>
+<section id="research"><div class="wrap">
+  <div class="heading"><h2>{t('Research projects','研究项目')}</h2><div class="switch" aria-label="{research}">{controls}</div></div>
+  <div class="projects" aria-live="polite">{panels}</div>
+</div></section>
 </main>
-<footer id="contact"><div class="wrap"><a href="mailto:{mail}">{mail}</a><a href="#top">{t('Back to top','返回顶部')} ↑</a></div></footer>
+<footer id="contact"><div class="wrap"><a href="mailto:{mail}">{mail}</a><div class="links">{link(pdfs[0],'English CV')}{link(pdfs[1],'中文简历')}<a href="#top">{t('Back to top','返回顶部')} ↑</a></div></div></footer>
 <dialog id="film" aria-label="LightVLN"><div class="bar"><b>LightVLN · {t('Campus navigation','校园导航')}</b><button data-close>{t('Close','关闭')} ×</button></div>
 <video controls playsinline preload="none" src="assets/lightvln.mp4"></video>
 <p>{t('The instruction is to rise beside the sports courts, fly toward the turquoise tennis courts and stop by the red markings. The two views show the same simulated flight.','飞行指令要求无人机在运动场旁升高，飞向蓝绿色网球场，并在红色标记旁停下。两幅画面分别从第一和第三人称视角展示同一段仿真飞行。')}</p></dialog>

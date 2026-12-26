@@ -1,28 +1,34 @@
-<a href="https://zhaoyiming.github.io/research-cv/"><img align="right" src="assets/campus.png" width="29%" alt="LightVLN campus reconstruction"></a>
-
 # Yiming Zhao · 赵一鸣
 
-PhD student in Internet of Things at the Hong Kong University of Science and Technology (Guangzhou).
+My research focuses on aerial vision-and-language navigation, radar–camera fusion for 3D UAV detection, and risk assessment in low-altitude airspace.
 
-I study how drones follow language instructions and how ground sensors detect aircraft and assess flight risk.
+**I am seeking postdoctoral positions and research internships in UAV autonomy, embodied AI, and related areas.**
 
-**[Academic homepage](https://zhaoyiming.github.io/research-cv/)**　·　[中文主页](https://zhaoyiming.github.io/research-cv/zh.html)　·　[English CV](Yiming_Zhao_CV_EN.pdf)　·　[中文简历](赵一鸣_CV_CN.pdf)
+**[Academic homepage](https://zhaoyiming.github.io/research-cv/)** · **[中文主页](https://zhaoyiming.github.io/research-cv/zh.html)** · [English CV](Yiming_Zhao_CV_EN.pdf) · [中文简历](赵一鸣_CV_CN.pdf) · [Google Scholar](https://scholar.google.com/citations?user=BeujiMAAAAAJ) · [Email](mailto:yzhao517@connect.hkust-gz.edu.cn)
 
-<br clear="right">
+## Education and experience
 
-## Selected research
+| Period | Institution | Role |
+| :--- | :--- | :--- |
+| 2024 – present | HKUST (Guangzhou) | PhD student in Internet of Things |
+| 2022 – 2024 | NIO | Speech algorithms |
+| 2021 | Tencent AI Lab | Speech algorithm intern |
+| 2020 – 2023 | Nanjing University of Aeronautics and Astronautics | Master’s in Software Engineering |
+| 2018 – 2019 | Yuan Ze University | Exchange in Information Engineering |
+| 2016 – 2020 | Henan University | Bachelor’s in Network Engineering |
 
-[**LightVLN**](https://zhaoyiming.github.io/research-cv/#navigation)　Onboard navigation from language instructions<br>
-[Preprint](https://arxiv.org/abs/2610.05024) · [Code](https://github.com/zhaoyiming/LightVLN) · [Flight demo](https://zhaoyiming.github.io/research-cv/assets/lightvln.mp4)
+**Academic service** · Reviewer for ICRA 2027
 
-[**SRCF-UAV**](https://zhaoyiming.github.io/research-cv/#fusion)　Sparse radar-camera fusion for 3D detection<br>
-[ICRA 2026](https://doi.org/10.1109/ICRA57385.2026.11696672) · [Code and weights](https://github.com/zhaoyiming/SRCF-UAV) · [Dataset](https://huggingface.co/datasets/mingmingmo/SRCF-UAV)
+## Recent papers
 
-[**SQRCF-UAV**](https://zhaoyiming.github.io/research-cv/#stream)　Streaming 3D detection from sequential sensor observations
+- **Oct 2026** · [LightVLN](https://arxiv.org/abs/2610.05024) · Preprint, submitted to ICRA 2027
+- **Oct 2026** · [Sensing in Low-altitude Wireless Networks](https://doi.org/10.1109/MCOM.001.2600143) · IEEE Communications Magazine
+- **Sep 2026** · [SRCF-UAV](https://doi.org/10.1109/ICRA57385.2026.11696672) · ICRA 2026, added to IEEE Xplore
+- **Sep 2026** · [SQRCF-UAV](https://zhaoyiming.github.io/research-cv/#sqrcf-paper) · Submitted to ICRA 2027
 
-[**H²MAR**](https://zhaoyiming.github.io/research-cv/#risk)　UAV risk assessment and early warning
+[All publications and manuscripts](https://zhaoyiming.github.io/research-cv/#publications) · [Research projects](https://zhaoyiming.github.io/research-cv/#research) · [LightVLN flight demo](https://zhaoyiming.github.io/research-cv/assets/lightvln.mp4) · [SRCF-UAV dataset](https://huggingface.co/datasets/mingmingmo/SRCF-UAV)
 
-[Publications and manuscripts](https://zhaoyiming.github.io/research-cv/#publications)　·　[Google Scholar](https://scholar.google.com/citations?user=BeujiMAAAAAJ)　·　[Email](mailto:yzhao517@connect.hkust-gz.edu.cn)　·　[中文说明](README_zh.md)
+[中文说明](README_zh.md)
 
 <details>
 <summary>Build the CVs and website</summary>

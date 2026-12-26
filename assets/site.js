@@ -16,7 +16,10 @@ function filterPapers(mode) {
 }
 function readHash() {
   const target = location.hash.slice(1);
-  if (projectNames.includes(target)) showProject(target);
+  if (projectNames.includes(target)) {
+    showProject(target);
+    $("#research").scrollIntoView({behavior:"instant"});
+  }
   if (target === "sqrcf-paper") filterPapers("submitted");
   else if (target.startsWith("paper-")) filterPapers("all");
 }
@@ -32,10 +35,10 @@ for (const b of all("[data-filter]")) b.onclick = () => filterPapers(b.dataset.f
 $('a[href="#sqrcf-paper"]').onclick = () => filterPapers("submitted");
 $("#language").addEventListener("click", event => {
   const active = $("nav [aria-current]");
-  const anchor = active?.hash || (scrollY < 100 ? "" : location.hash);
+  const anchor = scrollY < 100 ? "" : active?.hash || location.hash;
   event.currentTarget.hash = anchor === "#research" ? $("[data-project][aria-pressed=true]").dataset.project : anchor;
 });
-for (const a of all(".play,.preview")) a.onclick = event => {
+for (const a of all(".play")) a.onclick = event => {
   if (!film.showModal || event.ctrlKey || event.metaKey) return;
   event.preventDefault();
   film.showModal();
