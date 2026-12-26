@@ -11,13 +11,36 @@ The CV and Hexo workflows check the two directories separately. The Material the
 
 ## Publishing
 
-Commit the source changes to this repository first. For a CV release, include the generated HTML, PDFs and any new assets. After the checks pass, use the matching command from the repository root on the updated main branch.
+Both sites are served from the [master branch](https://github.com/zhaoyiming/zhaoyiming.github.io/tree/master) of `zhaoyiming.github.io`. The blog lives at the root and the academic site lives under `research-cv/`. Hexo's standalone deployer is disabled because it can replace the entire branch.
+
+Commit your source changes and check the build first. From the updated main branch, clone the live site into a fresh temporary directory.
 
 ```sh
-git subtree push --prefix=research-cv git@github.com:zhaoyiming/research-cv.git main
-git subtree push --prefix=blog git@github.com:zhaoyiming/zhaoyiming.github.io.git hexo
+pages=$(mktemp -d)
+git clone --single-branch --branch master git@github.com:zhaoyiming/zhaoyiming.github.io.git "$pages"
 ```
 
-The first command publishes the academic site. The second updates the blog source mirror only. The blog uses a separate master branch for the live site. For an intentional blog release, review the output of `npm run build` in `blog/` and publish using the Hexo deployment configuration in [blog/_config.yml](blog/_config.yml).
+For an academic update, copy the committed pages, assets and CVs.
 
-Keep changes in the source directories so both mirrors can fast-forward. If a push is rejected, check the remote branch for independent edits before integrating them. No cross-repository credentials are stored in Actions.
+```sh
+git archive HEAD research-cv/index.html research-cv/zh.html research-cv/assets \
+  research-cv/Yiming_Zhao_CV_EN.pdf research-cv/赵一鸣_CV_CN.pdf | tar -xf - -C "$pages"
+```
+
+For a blog update, build the posts and copy the output. The exclusion keeps the academic site intact.
+
+```sh
+(cd blog && npm ci --ignore-scripts && npm run build) &&
+  rsync -a --exclude='/research-cv/' --exclude='/.git/' blog/public/ "$pages/"
+```
+
+Review the changes. Remove obsolete files individually if needed. Keep the root `.nojekyll` file and check that both homepages and both PDFs are present before pushing.
+
+```sh
+git -C "$pages" add -A
+git -C "$pages" diff --cached --stat
+git -C "$pages" commit -m "Update published site"
+git -C "$pages" push origin master
+```
+
+To refresh the blog source mirror, run `git subtree push --prefix=blog git@github.com:zhaoyiming/zhaoyiming.github.io.git hexo`. This does not change the live site.
