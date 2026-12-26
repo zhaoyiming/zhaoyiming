@@ -113,7 +113,6 @@ def build(zh):
     jobs=[
       ('2022 – 2024',t('NIO','蔚来汽车'),t('Speech algorithms · Beijing','语音算法 · 北京')),
       ('2021',t('Tencent AI Lab','腾讯 AI Lab'),t('Speech algorithm intern · Shenzhen','语音算法实习生 · 深圳'))]
-    service=[('2026',t('ICRA 2027 reviewer','ICRA 2027 审稿人'),t('IEEE International Conference on Robotics and Automation','IEEE 国际机器人与自动化会议'))]
     def timeline(rows):
         return ''.join(f'<div class="row"><time>{date}</time><div><h3 class="role">{org}</h3><p>{role}</p></div></div>' for date,org,role in rows)
     return f'''<!doctype html>
@@ -139,8 +138,7 @@ def build(zh):
 </div>
 <section id="experience" aria-label="{exp}"><div class="wrap bio">
  <div><h2>{t('Education','教育经历')}</h2>{timeline(records)}</div>
- <div><h2>{t('Industry experience','工作与实习经历')}</h2>{timeline(jobs)}
- <h2>{t('Academic service','学术服务')}</h2>{timeline(service)}</div>
+ <div><h2>{t('Industry experience','工作与实习经历')}</h2>{timeline(jobs)}</div>
 </div></section>
 <section id="publications"><div class="wrap">
  <div class="heading"><h2>{t('Publications & manuscripts','论文与稿件')}</h2>

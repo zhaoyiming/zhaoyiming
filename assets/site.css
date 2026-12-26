@@ -73,7 +73,6 @@ small{display:block;margin:13px 0 0 132px;font-size:13px}
 #publications{padding-top:46px}
 .bio{display:grid;grid-template-columns:1.12fr 1fr;gap:7%}
 .bio h2{font-size:31px;color:#1a3937;padding:0 0 12px;border-bottom:1px solid #ccd9d5;margin:0 0 7px}
-.bio .row+h2{margin-top:20px}
 .bio .row{display:grid;grid-template-columns:112px 1fr;gap:10px;padding:9px 0}
 .bio p{font-size:14px;line-height:1.45;color:var(--dim);margin-top:2px}
 .bio time{font-size:13px;line-height:1.62;color:var(--accent);font-variant-numeric:tabular-nums}
@@ -106,7 +105,7 @@ html[lang=zh-CN] .detail h3{font-size:26px;line-height:1.5}
  .brand{font-size:14px}.download{padding:10px 12px;font-size:13px}.tools{gap:14px}#language{font-size:13px}
  .intro,.project,.bio{grid-template-columns:1fr;gap:28px}.intro{padding:34px 0;gap:20px}
  .intro .links{margin-top:9px}.summary{max-width:600px}.bio h2{font-size:28px}
- .bio .row{grid-template-columns:105px 1fr}.bio .row+h2{margin-top:26px}
+ .bio .row{grid-template-columns:105px 1fr}
  .bio .row{padding:8px 0}#experience{padding:32px 0}
  .event{display:flex;align-items:center;gap:8px}.event time,.event span{font-size:12px}
  .event span{border-left:1px solid var(--line);line-height:1.1;padding-left:8px}
