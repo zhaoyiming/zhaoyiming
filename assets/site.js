@@ -17,22 +17,26 @@ readHash();
 window.addEventListener("hashchange", readHash);
 for (const b of all("[data-filter]")) b.onclick = () => filterPapers(b.dataset.filter);
 $('a[href="#sqrcf-paper"]').onclick = () => filterPapers("submitted");
-$("#language").addEventListener("click", event => {
-  // Preserve the visible project, including links to the second row and mobile cards.
-  const anchor = scrollY < 100 ? "" : $("nav [aria-current]")?.hash || location.hash;
-  const researchTop = $("#research").getBoundingClientRect().top;
-  if (anchor !== "#research" && researchTop > 160) {
-    event.currentTarget.hash = anchor;
-    return;
-  }
-  const visible = all(".project").filter(el => {
+// Keep the active project or platform when switching languages, including on mobile.
+const language = $("#language");
+function languageTarget(section) {
+  if (scrollY < 100) return "";
+  if (section?.id !== "research") return section ? "#" + section.id : "";
+  const anchored = document.getElementById(location.hash.slice(1));
+  const inView = el => {
     const rect = el.getBoundingClientRect();
-    return rect.bottom > 124 && rect.top < innerHeight;
-  });
-  const target = visible.find(el => "#" + el.id === location.hash) ||
-                 visible.find(el => el.getBoundingClientRect().top < 160 && el.getBoundingClientRect().bottom > 220);
-  event.currentTarget.hash = target ? "#" + target.id : "#research";
-});
+    return rect.bottom > 100 && rect.top < innerHeight;
+  };
+  if (anchored?.matches(".theme h3, .setup") && inView(anchored)) return location.hash;
+  const visible = all(".project").filter(inView);
+  const project = visible.find(el => el.contains(anchored)) ||
+                  visible.find(el => el.getBoundingClientRect().top < 160 && el.getBoundingClientRect().bottom > 220);
+  if (!project) return "#research";
+  const setup = project.querySelector(".setup");
+  const gallery = project.querySelector(".platform-gallery");
+  const atPlatform = setup.getBoundingClientRect().top < innerHeight / 2 && inView(gallery);
+  return "#" + (atPlatform ? setup : project).id;
+}
 const figureView = $("#figure-view");
 const figureScroll = figureView.querySelector(".figure-scroll");
 const figureZoom = $("#figure-zoom");
@@ -44,10 +48,10 @@ function setFigureZoom(zoomed) {
 figureZoom.onclick = figureScroll.querySelector("img").onclick = () => {
   setFigureZoom(!figureScroll.classList.contains("zoomed"));
 };
-for (const link of all(".paper-figure")) link.onclick = event => {
+for (const link of all(".paper-figure, .platform-shot")) link.onclick = event => {
   if (!figureView.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
-  const title = link.querySelector(".figure-caption span").textContent;
+  const title = link.dataset.title || link.querySelector(".figure-caption span").textContent;
   const description = link.querySelector("img").alt;
   $("#figure-title").textContent = title;
   figureView.querySelector("p").textContent = description;
@@ -90,10 +94,14 @@ const sections = all("main section"), menu = all("nav a");
 function highlight() {
   let current = sections.filter(s => s.getBoundingClientRect().top < 142).pop();
   if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) current = sections.at(-1);
+  const hash = languageTarget(current);
+  if (language.hash !== hash) language.hash = hash;
   menu.forEach(a => {
     if (a.hash.slice(1) === current?.id) a.setAttribute("aria-current","location");
     else a.removeAttribute("aria-current");
   });
 }
 window.addEventListener("scroll",highlight,{passive:true});
+window.addEventListener("hashchange",highlight);
+window.addEventListener("resize",highlight);
 highlight();

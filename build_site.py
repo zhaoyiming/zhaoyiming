@@ -30,46 +30,56 @@ def build(zh):
     name=t('Yiming Zhao','赵一鸣')
     second=t('赵一鸣','Yiming Zhao')
     title=name+' · '+t('Academic CV','学术简历')
-    bio=t("My research focuses on low-altitude intelligence and embodied AI. I study multimodal perception, vision-and-language navigation, and autonomous decision-making for UAVs.",
-          "研究方向为低空智能与具身智能，聚焦无人机多模态感知、视觉语言导航与自主决策。")
+    interests = {
+        'embodied-ai': (t('Embodied AI', '具身智能'),
+                        t('Vision-and-language navigation, onboard inference and action planning.',
+                          '视觉语言导航、机载推理与动作规划。')),
+        'low-altitude': (t('Low-altitude UAV intelligence', '无人机低空智能'),
+                         t('Radar–camera fusion, 3D UAV tracking and flight risk assessment.',
+                           '雷达与相机融合、无人机三维跟踪与飞行风险评估。')),
+    }
+    bio=' '.join(f'{area} · {focus}' for area,focus in interests.values())
+    introduction=''.join(f'<div><a href="#{key}">{area}</a><p>{focus}</p></div>'
+                         for key,(area,focus) in interests.items())
     availability=t("I am seeking postdoctoral positions and research internships in UAV autonomy, embodied AI, and related areas.",
                    "目前正在寻找无人机自主系统、具身智能等方向的博士后岗位或科研实习机会。")
     institution=t('The Hong Kong University of Science and Technology (Guangzhou)','香港科技大学（广州）')
     research=t('Projects','项目')
     pubs=t('Publications','论文')
     exp=t('Experience','经历')
-    play=t('Flight demo','飞行演示')
+    play=t('Navigation demo','导航演示')
     video=f'<a class="play" href="assets/lightvln.mp4"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16"><path d="M3 1L15 8 3 15Z" fill="currentColor"/></svg>{play}</a>'
     download=t('Download CV','下载简历')
     navcv=f'<a class="download" href="{pdfs[zh]}" download>{download} <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 14v3h14v-3" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></a>'
     groups = [
-      (t('Low-altitude perception and early warning','低空感知与风险预警'), [
+      ('low-altitude', [
         ('SRCF-UAV','fusion',t('3D UAV detection','无人机三维检测'),
-         t('For Phase I of HKUST(GZ)’s low-altitude economy project with Asmote, I built a synchronized radar, camera and RTK platform. I fused radar returns with image features to locate UAVs in 3D.',
-           '在香港科技大学（广州）与智慧尘埃（Asmote）合作的低空经济项目一期中，我搭建了雷达、相机与 RTK 同步采集平台，融合雷达回波和图像特征，实现无人机三维定位。'),
+         t('For Phase I of HKUST(GZ)’s low-altitude economy project with Asmote, I combined radar returns and image features to locate UAVs in 3D.',
+           '在香港科技大学（广州）与智慧尘埃（Asmote）合作的低空经济项目一期中，我融合雷达回波与图像特征，实现无人机三维定位。'),
          [('20,000+',t('UAV instances','无人机实例')),('91.65%',t('Peak mAP (ICRA paper)','ICRA 论文最高 mAP'))],
-         [(papers[0][2],t('Paper','论文')),(github+'/SRCF-UAV',t('Code','代码')),(data,t('Dataset','数据集')),(github+'/SRCF-UAV/releases/tag/r50-v2.0',t('Weights','权重'))]),
+         [(papers[0][2],t('Paper','论文')),(github+'/SRCF-UAV',t('Code','代码')),(data,t('Dataset','数据集')),(github+'/SRCF-UAV/releases/tag/r50-v2.0',t('Weights','权重')),
+          (data+'/resolve/main/SRCF-UAV-demo.zip?download=true',t('Interactive demo (ZIP)','交互样例（ZIP）'))]),
         ('SQRCF-UAV','stream',t('Streaming detection','流式三维检测'),
-         t('I extended radar–camera fusion to continuous observations. Passing object queries from frame to frame lets the detector update a drone’s position and velocity as new measurements arrive.',
-           '我将雷达与相机融合从单帧检测扩展到连续观测。模型在相邻帧间传递目标查询，随新观测更新无人机的位置与速度，并在在线原型上评估实时性。'),
+         t('I pass object queries between successive radar and camera frames to update UAV positions and velocities as measurements arrive.',
+           '我将雷达与相机融合从单帧检测扩展到连续观测。模型在相邻帧间传递目标查询，持续更新无人机的位置与速度。'),
          [('88.44%',t('Offline mAP','离线 mAP')),('95 ms',t('Mean system latency','平均系统延迟'))],
          [('#sqrcf-paper',t('Submitted manuscript','在投稿件'))]),
         ('H²MAR','risk',t('Flight risk assessment','飞行风险评估'),
-         t('A flight path can be routine for an authorized inspection and unsafe in another context. I pair frame-by-frame motion analysis with a language model that checks permissions and mission constraints.',
-           '同一条航迹可能是获准执行的巡检任务，也可能需要触发预警。我用快速模型逐帧分析飞行行为，再由大语言模型结合飞行授权和任务要求复核风险等级。'),
+         t('I combine motion analysis with a language model that checks flight permissions and mission constraints to decide whether a trajectory warrants an alert.',
+           '我用快速模型逐帧分析飞行行为，再由大语言模型结合飞行授权与任务要求复核风险等级，判断是否需要预警。'),
          [('8,921',t('Annotated decisions','标注决策')),('86.92%',t('Offline macro-F1 (4B)','离线宏平均 F1（4B）'))],
          [('#contact',t('Discuss this work','交流在研工作'))])
       ]),
-      (t('Embodied AI and aerial navigation','具身智能与无人机导航'), [
+      ('embodied-ai', [
         ('LightVLN','navigation',t('Onboard vision-and-language navigation','机载视觉语言导航'),
-         t('LightVLN follows flight instructions using a compact visual memory. It stores each past frame in one token and compresses the current view from 256 tokens to 32. I tested the policy on a DJI M350 RTK with a Jetson Orin NX in a hardware-in-the-loop setup.',
-           'LightVLN 用紧凑的视觉记忆执行自然语言飞行指令。每帧历史画面只保留一个词元，当前视图从 256 个词元压缩到 32 个。我在搭载 Jetson Orin NX 的大疆 M350 RTK 上完成了闭环硬件在环验证。'),
+         t('LightVLN follows flight instructions using a compact visual memory. It stores each past frame in one token and compresses the current view from 256 tokens to 32.',
+           'LightVLN 用紧凑的视觉记忆执行自然语言飞行指令。每帧历史画面只保留一个词元，当前视图从 256 个词元压缩到 32 个。'),
          [('11.13 Hz',t('Closed-loop decision rate','闭环决策频率')),('36.14%',t('OpenFly unseen success rate','OpenFly 未见场景成功率'))],
-         [(papers[5][2],'arXiv'),(github+'/LightVLN',t('Code','代码')),(demo,t('Project & demos','项目与演示'))]),
+         [(papers[5][2],'arXiv'),(github+'/LightVLN',t('Code','代码')),(demo,t('Project','项目主页')),(demo+'#onboard',t('Onboard setup','机载平台'))]),
         ('RUA','rua',t('Navigation decisions for UAVs','无人机导航决策'),
          t('I use RUA to match each part of a flight instruction to the drone’s camera view and past actions. My focus is on timing the turn at a landmark and slowing down early enough to stop at the destination.',
            '我用 RUA 技术将分段飞行指令与机载画面、历史动作对齐，研究无人机如何在经过地标时准确转向，并在接近目标时及时减速，避免飞过终点。'),
-         [(t('Turning','转向'),t('When to change course','判断转弯时机')),(t('Stopping','停机'),t('When to slow down','判断减速时机'))],
+         [(t('Turning','转向'),t('When to change course','判断转弯时机')),(t('Stopping','停止'),t('When to slow down','判断减速时机'))],
          [])
       ])
     ]
@@ -86,8 +96,41 @@ def build(zh):
         'rua': ('lightvln-route', 'LightVLN', 5,
                 t('Navigation example from LightVLN, from the library to the sports field', 'LightVLN 校园导航示例，从图书馆飞向运动场')),
     }
+    platforms = {
+        'fusion': (
+            t('Synchronized data collection','多传感器同步采集平台'),
+            t('A 60 GHz TI radar and Azure Kinect DK record the same flight. DJI D-RTK 3 provides a centimeter-level reference trajectory.',
+              'TI 60 GHz 毫米波雷达与 Azure Kinect DK 同步采集，DJI D-RTK 3 基站提供厘米级参考轨迹。'),
+            [('srcf-field.webp',t('Field setup','采集现场'),t('Radar, camera and RTK base station with synchronized observations','雷达、相机、RTK 基站和同步观测样例')),
+             ('srcf-detections.webp',t('Detections','检测结果'),t('UAV detections in sunlight, overcast conditions and at night','晴天、阴天和夜间的无人机检测结果'))]),
+        'stream': (
+            t('ROS 2 streaming prototype','ROS 2 实时检测平台'),
+            t('ROS 2 synchronizes radar and camera data. An RTX 4060 laptop runs inference and displays 3D detections and velocity estimates.',
+              'ROS 2 同步雷达点云与图像，搭载 RTX 4060 的笔记本实时推理，显示三维检测框与速度估计。'),
+            [('sqrcf-field.webp',t('Hardware','外场设备'),t('Outdoor deployment with two UAVs and a laptop','在线检测设备与两款实测无人机')),
+             ('sqrcf-ros.png',t('Live view','实时界面'),t('ROS 2 input streams, 3D estimates, camera overlay and bird’s-eye view','实时点云与图像输入、三维位置与速度估计、检测框与俯视图'))]),
+        'risk': (
+            t('Real-time monitoring and alerts','实时监测与预警平台'),
+            t('On an RTX 4060 laptop, H²MAR-0.8B updates motion risk while a second process checks the flight context. The 4B score above is from offline tests.',
+              'H²MAR-0.8B 在 RTX 4060 笔记本上实时更新运动风险，并异步复核飞行上下文。上方 4B 成绩来自离线评测。'),
+            [('h2mar-field.webp',t('Monitoring station','监测现场'),t('Field station with a radar, camera and inference laptop','外场的毫米波雷达、相机和推理设备')),
+             ('h2mar-console.png',t('Alert console','预警界面'),t('Flight replay showing the aircraft track, protected zone, and two risk estimates','监测回放中的无人机轨迹、保护区与两路风险判断'))]),
+        'navigation': (
+            t('Onboard hardware-in-the-loop platform','机载硬件在环平台'),
+            t('A Jetson Orin NX on a stationary DJI M350 RTK runs the policy. AirSim executes its decisions in a reconstructed campus and returns the next camera view.',
+              '大疆 M350 RTK 保持静止，机载 Jetson Orin NX 运行导航模型。AirSim 在重建的校园环境中执行动作，并回传下一帧画面。'),
+            [('lightvln-hardware.webp',t('Onboard hardware','机载设备'),t('DJI M350 RTK, Jetson Orin NX and the host running the simulator','大疆 M350 RTK、Jetson Orin NX 与仿真主机')),
+             ('lightvln-campus.webp',t('Campus simulation','校园仿真'),t('An onboard view of the campus reconstructed in Unreal Engine','虚幻引擎重建的校园运动场与道路'))]),
+        'rua': (
+            t('OpenFly-E closed-loop simulation','OpenFly-E 闭环仿真平台'),
+            t('AirSim renders a new view after each action. These three camera frames show one simulated flight from street level to the rooftops and back down.',
+              'AirSim 根据每一步动作更新机载视角。下方三帧取自同一次仿真飞行，记录了无人机从街面爬升至楼顶上方、再下降至楼旁的过程。'),
+            [('rua-000.jpg',t('Street level','街面'),t('The first view along the street during a simulated flight','仿真起始视角，街道与路旁建筑')),
+             ('rua-012.jpg',t('Above the roofs','楼顶上方'),t('The view over the roofs during the same flight','同一航线爬升后的城市天际线')),
+             ('rua-027.jpg',t('Descent','下降后'),t('Near a building after the drone descends','同一航线下降后靠近建筑外墙的画面'))]),
+    }
     sections = []
-    for title_group, projects in groups:
+    for area_id, projects in groups:
         panels = []
         for project,art,headline,desc,metrics,urls in projects:
             facts=''.join(f'<div><dt>{caption}</dt><dd>{val}</dd></div>' for val,caption in metrics)
@@ -99,6 +142,12 @@ def build(zh):
             cap=source+t(f' · Fig. {number}',f' · 图 {number}')
             if art=='rua':
                 cap+=t(' · Navigation example',' · 导航场景示例')
+            platform,setup,photos = platforms[art]
+            gallery = ''.join(
+                f'<a class="platform-shot" href="assets/platforms/{file}" aria-haspopup="dialog" '
+                f'data-title="{project} · {label}"><img loading="lazy" decoding="async" '
+                f'src="assets/platforms/{file}" alt="{description}"><span>{label}</span></a>'
+                for file,label,description in photos)
             resources=f'<div class="links">{actions}</div>' if actions else ''
             panels.append(f'''<article class="project" id="{art}">
           <div class="figure">
@@ -108,10 +157,12 @@ def build(zh):
             </a>
             <dl>{facts}</dl>
           </div>
-          <h4>{project} <span>{headline}</span></h4><p>{desc}</p>{resources}
+          <h4>{project} <span>{headline}</span></h4><p>{desc}</p>
+          <div class="setup" id="{art}-platform"><h5>{platform}</h5><p>{setup}</p></div>
+          <div class="platform-gallery">{gallery}</div>{resources}
         </article>''')
         sections.append(f'''<div class="theme">
-        <h3>{title_group}</h3>
+        <h3 id="{area_id}">{interests[area_id][0]}</h3>
         <div class="projects">{"".join(panels)}</div>
       </div>''')
     entries=''
@@ -186,7 +237,7 @@ def build(zh):
  <div class="identity"><h1>{name} <span lang="{t('zh-CN','en')}">{second}</span></h1>
   <div class="links"><a href="mailto:{mail}">{t('Email','邮箱')}</a>{link(scholar,'Google Scholar')}{link(github,'GitHub')}</div>
  </div>
- <div class="summary"><p>{bio}</p><p class="availability">{availability}</p></div>
+ <div class="summary"><div class="interests">{introduction}</div><p class="availability">{availability}</p></div>
 </div>
 <section id="experience" aria-label="{exp}"><div class="wrap bio">
  <div><h2>{t('Education','教育经历')}</h2>{timeline(records)}</div>
@@ -203,7 +254,7 @@ def build(zh):
  <small>* {t('Corresponding author','通讯作者')}</small>
 </div></section>
 <section id="research"><div class="wrap">
-  <h2>{t('Research projects','研究项目')}</h2>
+  <h2>{t('Research projects and platforms','研究项目与实验平台')}</h2>
   {''.join(sections)}
 </div></section>
 </main>

@@ -2,10 +2,10 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>赵一鸣 · 学术简历</title><meta name="description" content="研究方向为低空智能与具身智能，聚焦无人机多模态感知、视觉语言导航与自主决策。">
+<title>赵一鸣 · 学术简历</title><meta name="description" content="具身智能 · 视觉语言导航、机载推理与动作规划。 无人机低空智能 · 雷达与相机融合、无人机三维跟踪与飞行风险评估。">
 <link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="assets/site.css">
 <link rel="alternate" hreflang="en" href="https://zhaoyiming.github.io/research-cv/"><link rel="alternate" hreflang="zh-CN" href="https://zhaoyiming.github.io/research-cv/zh.html">
-<meta property="og:title" content="赵一鸣 · 学术简历"><meta property="og:description" content="研究方向为低空智能与具身智能，聚焦无人机多模态感知、视觉语言导航与自主决策。 目前正在寻找无人机自主系统、具身智能等方向的博士后岗位或科研实习机会。">
+<meta property="og:title" content="赵一鸣 · 学术简历"><meta property="og:description" content="具身智能 · 视觉语言导航、机载推理与动作规划。 无人机低空智能 · 雷达与相机融合、无人机三维跟踪与飞行风险评估。 目前正在寻找无人机自主系统、具身智能等方向的博士后岗位或科研实习机会。">
 <script defer src="assets/site.js"></script>
 </head>
 <body id="top">
@@ -17,7 +17,7 @@
  <div class="identity"><h1>赵一鸣 <span lang="en">Yiming Zhao</span></h1>
   <div class="links"><a href="mailto:yzhao517@connect.hkust-gz.edu.cn">邮箱</a><a href="https://scholar.google.com/citations?user=BeujiMAAAAAJ">Google Scholar</a><a href="https://github.com/zhaoyiming">GitHub</a></div>
  </div>
- <div class="summary"><p>研究方向为低空智能与具身智能，聚焦无人机多模态感知、视觉语言导航与自主决策。</p><p class="availability">目前正在寻找无人机自主系统、具身智能等方向的博士后岗位或科研实习机会。</p></div>
+ <div class="summary"><div class="interests"><div><a href="#embodied-ai">具身智能</a><p>视觉语言导航、机载推理与动作规划。</p></div><div><a href="#low-altitude">无人机低空智能</a><p>雷达与相机融合、无人机三维跟踪与飞行风险评估。</p></div></div><p class="availability">目前正在寻找无人机自主系统、具身智能等方向的博士后岗位或科研实习机会。</p></div>
 </div>
 <section id="experience" aria-label="经历"><div class="wrap bio">
  <div><h2>教育经历</h2><div class="row"><time>2024 – 至今</time><div><h3 class="role">香港科技大学（广州）</h3><p>物联网学域博士研究生</p><p class="note">导师：<a href="https://facultyprofiles.hkust-gz.edu.cn/faculty-personal-page/ZHENG-Xinhu/xinhuzheng">郑心湖教授</a><br>全域互连与网联智能研究中心（SC²I）<br>广东省通感算交叉融合泛在物联网重点实验室</p></div></div><div class="row"><time>2020 – 2023</time><div><h3 class="role">南京航空航天大学</h3><p>软件工程硕士</p></div></div><div class="row"><time>2016 – 2020</time><div><h3 class="role">河南大学</h3><p>网络工程学士</p></div></div><div class="row"><time>2018 – 2019</time><div><h3 class="role">元智大学</h3><p>资讯工程专业交换生</p></div></div></div>
@@ -55,9 +55,9 @@
  <small>* 通讯作者</small>
 </div></section>
 <section id="research"><div class="wrap">
-  <h2>研究项目</h2>
+  <h2>研究项目与实验平台</h2>
   <div class="theme">
-        <h3>低空感知与风险预警</h3>
+        <h3 id="low-altitude">无人机低空智能</h3>
         <div class="projects"><article class="project" id="fusion">
           <div class="figure">
             <a class="paper-figure" href="assets/figures/srcf-system.png" aria-haspopup="dialog">
@@ -66,7 +66,9 @@
             </a>
             <dl><div><dt>无人机实例</dt><dd>20,000+</dd></div><div><dt>ICRA 论文最高 mAP</dt><dd>91.65%</dd></div></dl>
           </div>
-          <h4>SRCF-UAV <span>无人机三维检测</span></h4><p>在香港科技大学（广州）与智慧尘埃（Asmote）合作的低空经济项目一期中，我搭建了雷达、相机与 RTK 同步采集平台，融合雷达回波和图像特征，实现无人机三维定位。</p><div class="links"><a href="https://doi.org/10.1109/ICRA57385.2026.11696672">论文</a><a href="https://github.com/zhaoyiming/SRCF-UAV">代码</a><a href="https://huggingface.co/datasets/mingmingmo/SRCF-UAV">数据集</a><a href="https://github.com/zhaoyiming/SRCF-UAV/releases/tag/r50-v2.0">权重</a></div>
+          <h4>SRCF-UAV <span>无人机三维检测</span></h4><p>在香港科技大学（广州）与智慧尘埃（Asmote）合作的低空经济项目一期中，我融合雷达回波与图像特征，实现无人机三维定位。</p>
+          <div class="setup" id="fusion-platform"><h5>多传感器同步采集平台</h5><p>TI 60 GHz 毫米波雷达与 Azure Kinect DK 同步采集，DJI D-RTK 3 基站提供厘米级参考轨迹。</p></div>
+          <div class="platform-gallery"><a class="platform-shot" href="assets/platforms/srcf-field.webp" aria-haspopup="dialog" data-title="SRCF-UAV · 采集现场"><img loading="lazy" decoding="async" src="assets/platforms/srcf-field.webp" alt="雷达、相机、RTK 基站和同步观测样例"><span>采集现场</span></a><a class="platform-shot" href="assets/platforms/srcf-detections.webp" aria-haspopup="dialog" data-title="SRCF-UAV · 检测结果"><img loading="lazy" decoding="async" src="assets/platforms/srcf-detections.webp" alt="晴天、阴天和夜间的无人机检测结果"><span>检测结果</span></a></div><div class="links"><a href="https://doi.org/10.1109/ICRA57385.2026.11696672">论文</a><a href="https://github.com/zhaoyiming/SRCF-UAV">代码</a><a href="https://huggingface.co/datasets/mingmingmo/SRCF-UAV">数据集</a><a href="https://github.com/zhaoyiming/SRCF-UAV/releases/tag/r50-v2.0">权重</a><a href="https://huggingface.co/datasets/mingmingmo/SRCF-UAV/resolve/main/SRCF-UAV-demo.zip?download=true">交互样例（ZIP）</a></div>
         </article><article class="project" id="stream">
           <div class="figure">
             <a class="paper-figure" href="assets/figures/sqrcf-system.png" aria-haspopup="dialog">
@@ -75,7 +77,9 @@
             </a>
             <dl><div><dt>离线 mAP</dt><dd>88.44%</dd></div><div><dt>平均系统延迟</dt><dd>95 ms</dd></div></dl>
           </div>
-          <h4>SQRCF-UAV <span>流式三维检测</span></h4><p>我将雷达与相机融合从单帧检测扩展到连续观测。模型在相邻帧间传递目标查询，随新观测更新无人机的位置与速度，并在在线原型上评估实时性。</p><div class="links"><a href="#sqrcf-paper">在投稿件</a></div>
+          <h4>SQRCF-UAV <span>流式三维检测</span></h4><p>我将雷达与相机融合从单帧检测扩展到连续观测。模型在相邻帧间传递目标查询，持续更新无人机的位置与速度。</p>
+          <div class="setup" id="stream-platform"><h5>ROS 2 实时检测平台</h5><p>ROS 2 同步雷达点云与图像，搭载 RTX 4060 的笔记本实时推理，显示三维检测框与速度估计。</p></div>
+          <div class="platform-gallery"><a class="platform-shot" href="assets/platforms/sqrcf-field.webp" aria-haspopup="dialog" data-title="SQRCF-UAV · 外场设备"><img loading="lazy" decoding="async" src="assets/platforms/sqrcf-field.webp" alt="在线检测设备与两款实测无人机"><span>外场设备</span></a><a class="platform-shot" href="assets/platforms/sqrcf-ros.png" aria-haspopup="dialog" data-title="SQRCF-UAV · 实时界面"><img loading="lazy" decoding="async" src="assets/platforms/sqrcf-ros.png" alt="实时点云与图像输入、三维位置与速度估计、检测框与俯视图"><span>实时界面</span></a></div><div class="links"><a href="#sqrcf-paper">在投稿件</a></div>
         </article><article class="project" id="risk">
           <div class="figure">
             <a class="paper-figure" href="assets/figures/h2mar-overview.png" aria-haspopup="dialog">
@@ -84,10 +88,12 @@
             </a>
             <dl><div><dt>标注决策</dt><dd>8,921</dd></div><div><dt>离线宏平均 F1（4B）</dt><dd>86.92%</dd></div></dl>
           </div>
-          <h4>H²MAR <span>飞行风险评估</span></h4><p>同一条航迹可能是获准执行的巡检任务，也可能需要触发预警。我用快速模型逐帧分析飞行行为，再由大语言模型结合飞行授权和任务要求复核风险等级。</p><div class="links"><a href="#contact">交流在研工作</a></div>
+          <h4>H²MAR <span>飞行风险评估</span></h4><p>我用快速模型逐帧分析飞行行为，再由大语言模型结合飞行授权与任务要求复核风险等级，判断是否需要预警。</p>
+          <div class="setup" id="risk-platform"><h5>实时监测与预警平台</h5><p>H²MAR-0.8B 在 RTX 4060 笔记本上实时更新运动风险，并异步复核飞行上下文。上方 4B 成绩来自离线评测。</p></div>
+          <div class="platform-gallery"><a class="platform-shot" href="assets/platforms/h2mar-field.webp" aria-haspopup="dialog" data-title="H²MAR · 监测现场"><img loading="lazy" decoding="async" src="assets/platforms/h2mar-field.webp" alt="外场的毫米波雷达、相机和推理设备"><span>监测现场</span></a><a class="platform-shot" href="assets/platforms/h2mar-console.png" aria-haspopup="dialog" data-title="H²MAR · 预警界面"><img loading="lazy" decoding="async" src="assets/platforms/h2mar-console.png" alt="监测回放中的无人机轨迹、保护区与两路风险判断"><span>预警界面</span></a></div><div class="links"><a href="#contact">交流在研工作</a></div>
         </article></div>
       </div><div class="theme">
-        <h3>具身智能与无人机导航</h3>
+        <h3 id="embodied-ai">具身智能</h3>
         <div class="projects"><article class="project" id="navigation">
           <div class="figure">
             <a class="paper-figure" href="assets/figures/lightvln-overview.png" aria-haspopup="dialog">
@@ -96,16 +102,20 @@
             </a>
             <dl><div><dt>闭环决策频率</dt><dd>11.13 Hz</dd></div><div><dt>OpenFly 未见场景成功率</dt><dd>36.14%</dd></div></dl>
           </div>
-          <h4>LightVLN <span>机载视觉语言导航</span></h4><p>LightVLN 用紧凑的视觉记忆执行自然语言飞行指令。每帧历史画面只保留一个词元，当前视图从 256 个词元压缩到 32 个。我在搭载 Jetson Orin NX 的大疆 M350 RTK 上完成了闭环硬件在环验证。</p><div class="links"><a href="https://arxiv.org/abs/2610.05024">arXiv</a><a href="https://github.com/zhaoyiming/LightVLN">代码</a><a href="https://lightvln-aerial-navigation.warmgame4.chatgpt.site/">项目与演示</a><a class="play" href="assets/lightvln.mp4"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16"><path d="M3 1L15 8 3 15Z" fill="currentColor"/></svg>飞行演示</a></div>
+          <h4>LightVLN <span>机载视觉语言导航</span></h4><p>LightVLN 用紧凑的视觉记忆执行自然语言飞行指令。每帧历史画面只保留一个词元，当前视图从 256 个词元压缩到 32 个。</p>
+          <div class="setup" id="navigation-platform"><h5>机载硬件在环平台</h5><p>大疆 M350 RTK 保持静止，机载 Jetson Orin NX 运行导航模型。AirSim 在重建的校园环境中执行动作，并回传下一帧画面。</p></div>
+          <div class="platform-gallery"><a class="platform-shot" href="assets/platforms/lightvln-hardware.webp" aria-haspopup="dialog" data-title="LightVLN · 机载设备"><img loading="lazy" decoding="async" src="assets/platforms/lightvln-hardware.webp" alt="大疆 M350 RTK、Jetson Orin NX 与仿真主机"><span>机载设备</span></a><a class="platform-shot" href="assets/platforms/lightvln-campus.webp" aria-haspopup="dialog" data-title="LightVLN · 校园仿真"><img loading="lazy" decoding="async" src="assets/platforms/lightvln-campus.webp" alt="虚幻引擎重建的校园运动场与道路"><span>校园仿真</span></a></div><div class="links"><a href="https://arxiv.org/abs/2610.05024">arXiv</a><a href="https://github.com/zhaoyiming/LightVLN">代码</a><a href="https://lightvln-aerial-navigation.warmgame4.chatgpt.site/">项目主页</a><a href="https://lightvln-aerial-navigation.warmgame4.chatgpt.site/#onboard">机载平台</a><a class="play" href="assets/lightvln.mp4"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16"><path d="M3 1L15 8 3 15Z" fill="currentColor"/></svg>导航演示</a></div>
         </article><article class="project" id="rua">
           <div class="figure">
             <a class="paper-figure" href="assets/figures/lightvln-route.png" aria-haspopup="dialog">
               <img loading="lazy" decoding="async" src="assets/figures/lightvln-route.png" alt="LightVLN 校园导航示例，从图书馆飞向运动场">
               <span class="figure-caption"><span>LightVLN · 图 5 · 导航场景示例</span><span>放大 <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6.5" cy="6.5" r="5"/><path d="M10 10l5 5M4 6.5h5m-2.5-2.5v5"/></svg></span></span>
             </a>
-            <dl><div><dt>判断转弯时机</dt><dd>转向</dd></div><div><dt>判断减速时机</dt><dd>停机</dd></div></dl>
+            <dl><div><dt>判断转弯时机</dt><dd>转向</dd></div><div><dt>判断减速时机</dt><dd>停止</dd></div></dl>
           </div>
           <h4>RUA <span>无人机导航决策</span></h4><p>我用 RUA 技术将分段飞行指令与机载画面、历史动作对齐，研究无人机如何在经过地标时准确转向，并在接近目标时及时减速，避免飞过终点。</p>
+          <div class="setup" id="rua-platform"><h5>OpenFly-E 闭环仿真平台</h5><p>AirSim 根据每一步动作更新机载视角。下方三帧取自同一次仿真飞行，记录了无人机从街面爬升至楼顶上方、再下降至楼旁的过程。</p></div>
+          <div class="platform-gallery"><a class="platform-shot" href="assets/platforms/rua-000.jpg" aria-haspopup="dialog" data-title="RUA · 街面"><img loading="lazy" decoding="async" src="assets/platforms/rua-000.jpg" alt="仿真起始视角，街道与路旁建筑"><span>街面</span></a><a class="platform-shot" href="assets/platforms/rua-012.jpg" aria-haspopup="dialog" data-title="RUA · 楼顶上方"><img loading="lazy" decoding="async" src="assets/platforms/rua-012.jpg" alt="同一航线爬升后的城市天际线"><span>楼顶上方</span></a><a class="platform-shot" href="assets/platforms/rua-027.jpg" aria-haspopup="dialog" data-title="RUA · 下降后"><img loading="lazy" decoding="async" src="assets/platforms/rua-027.jpg" alt="同一航线下降后靠近建筑外墙的画面"><span>下降后</span></a></div>
         </article></div>
       </div>
 </div></section>
