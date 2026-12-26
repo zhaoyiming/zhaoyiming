@@ -1,17 +1,14 @@
-# Yiming Zhao — Research CV
+# Yiming Zhao · Research CV
 
-English and Chinese academic CVs adapted from the supplied Research CV Template.
+**English** · [简体中文](README_zh.md)
 
-中英文科研简历，内容对应，使用 XeLaTeX 编译。
+[English PDF](Yiming_Zhao_CV_EN.pdf)　·　[中文 PDF](赵一鸣_CV_CN.pdf)　·　[English TeX](main.tex)　·　[中文 TeX](main_zh.tex)
 
-| Version / 版本 | LaTeX source / 源码 | PDF |
-| --- | --- | --- |
-| English | [main.tex](main.tex) | [Yiming_Zhao_CV_EN.pdf](Yiming_Zhao_CV_EN.pdf) |
-| 中文 | [main_zh.tex](main_zh.tex) | [赵一鸣_CV_CN.pdf](赵一鸣_CV_CN.pdf) |
+Academic CVs covering aerial navigation, radar–camera fusion and acoustic sensing. Both editions preserve the original paper titles, author order and corresponding-author markers.
 
-- **Compiler:** XeLaTeX (TeX Live, including TeX Gyre and Fandol fonts)
+## Build with XeLaTeX
 
-## Build
+Use TeX Live with TeX Gyre and Fandol fonts.
 
 ```sh
 latexmk -xelatex -jobname=Yiming_Zhao_CV_EN main.tex
@@ -24,10 +21,8 @@ Or run `xelatex -interaction=nonstopmode -halt-on-error` twice with the desired 
 
 Upload the project ZIP to Overleaf, choose **XeLaTeX**, and set `main.tex` (English) or `main_zh.tex` (中文) as the main document. The source is self-contained and uses fonts included in TeX Live.
 
-中文版本保留论文的英文原题、作者顺序与通讯作者标记；两版的日期、数值和投稿状态保持一致。
-
 ## Content
 
-Content is adapted from Yiming Zhao's resume dated September 16, 2026. Author order, corresponding-author markers, source entry dates, and accepted/submitted distinctions are preserved. Venue rankings and impact factors are omitted. The LightVLN research entry was updated on September 18, 2026 from the latest author-provided manuscript, including model size, benchmark results, and hardware-in-the-loop inference rates. Other quantitative results and publication statuses reflect the supplied resume; these claims have not been independently revalidated.
+Content is adapted from Yiming Zhao's resume dated September 16, 2026. Author order, corresponding-author markers, source entry dates, and accepted/submitted distinctions are preserved. Venue rankings and impact factors are omitted. The LightVLN research entry was updated on September 18, 2026 from the latest author-provided manuscript, including model size, benchmark results, and hardware-in-the-loop inference rates. Other quantitative results and publication statuses reflect the supplied resume. These claims have not been independently revalidated.
 
-The public CV includes professional email and GitHub contact details; personal telephone, birth date, and WeChat ID are omitted. Empty template sections are removed. The source template and original resume are not redistributed in this repository.
+The public CV includes professional email and GitHub contact details. Personal telephone, birth date, and WeChat ID are omitted. Empty template sections are removed. The source template and original resume are not redistributed in this repository.
