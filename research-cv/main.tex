@@ -1,0 +1,109 @@
+% !TeX program = xelatex
+% Public student research CV. Compile with XeLaTeX.
+\documentclass[11pt,a4paper]{article}
+\newif\ifCVChinese
+\CVChinesefalse
+\newcommand{\CVName}{Yiming Zhao}
+\newcommand{\CVUniversity}{The Hong Kong University of Science and Technology (Guangzhou)}
+\newcommand{\CVStage}{PhD Student}
+\newcommand{\CVResearchLabel}{Research focus:}
+\newcommand{\CVResearch}{Vision-language navigation, radar-camera fusion, 3D UAV detection and multi-agent reasoning.}
+\newcommand{\CVLabel}{Curriculum Vitae}
+\newcommand{\submitted}{Submitted to \textit{ICRA 2027}, Sep 2026}
+\input{design}
+\begin{document}
+\thispagestyle{firstpage}
+{\centering
+  {\cvheadingfont\bfseries\fontsize{24}{28}\selectfont\color{navy}\CVName\par}
+  \vspace{3pt}
+  {\fontsize{11}{14}\selectfont\CVUniversity\par}
+  {\small\CVStage{} \textbar{} Guangzhou, China\par}
+  \vspace{2pt}
+  {\small\color{gray3}\CVResearchLabel{} \CVResearch\par}
+  \vspace{3pt}
+  {\small\href{mailto:\CVEmail}{\CVEmail}\enspace\textbar\enspace
+    \href{mailto:\CVAcademicEmail}{\CVAcademicEmail}\enspace\textbar\enspace
+    \href{\CVCodeURL}{GitHub}\enspace\textbar\enspace
+    \href{\CVHomeURL}{Homepage}\enspace\textbar\enspace
+    \href{https://scholar.google.com/citations?user=BeujiMAAAAAJ}{Google Scholar}\par}
+}
+
+\cvsection{Education}
+\cvrecord{The Hong Kong University of Science and Technology (Guangzhou)}{Guangzhou, China}{PhD Student in Internet of Things, advised by \supervisor{Prof. Xinhu Zheng}}{Sep 2024 -- present}
+{\small\raggedright Seamless Connectivity and Connected Intelligence Center (SC\textsuperscript{2}I)\\
+Guangdong Provincial Key Laboratory of Integrated Communication, Sensing and Computation \mbox{for Ubiquitous Internet of Things}\par
+IELTS 6.5, CET-6.\par}
+\cventrygap
+\cvrecord{Nanjing University of Aeronautics and Astronautics}{Nanjing, China}{Master's in Software Engineering, College of Computer Science}{Sep 2020 -- Apr 2023}
+{\small Admitted through postgraduate recommendation, GPA 3.71/4.00.\par}
+\cventrygap
+\cvrecord{Henan University}{Kaifeng, China}{Bachelor's in Network Engineering, College of Software}{Sep 2016 -- Jun 2020}
+{\small GPA 3.49/4.00, top 5\%.\par}
+\cventrygap
+\cvrecord{Yuan Ze University}{Taiwan}{Exchange Student in Information Engineering, College of Information}{Sep 2018 -- Feb 2019}
+
+\cvsection{Publications \& Manuscripts}
+\input{papers}\nobreak\vspace{3pt}
+{\small * Corresponding author\hfill Reviewer for \textit{IEEE Transactions on Wireless Communications} (TWC), AAAI and ICRA.\par}
+\cvsection{Honors \& Awards}
+\cvaward{Outstanding Graduate and Research Excellence (postgraduate studies)}{2023}
+\cvaward{Tencent Hornbill Elite Talent Program, VoxSRC 2021 Track 4, third place (team)}{2021}
+\cvaward{Network Technology Challenge, third place}{2020}
+\cvaward{Excellent Student, Scholarship, Outstanding Graduate, and Outstanding Undergraduate Thesis}{2020}
+
+\newpage
+\cvsection{Research Experience}
+\cvresearch{LightVLN: Efficient Aerial Vision-and-Language Navigation}{Onboard inference and deployment}{Feb 2026 -- present}
+\begin{cvitems}
+\item Developed a policy with a 0.5B language backbone that stores each past view in one token and compresses the current view from 256 tokens to 32. Success rates reached 50.93\% on OpenFly Test-Seen, 36.14\% on Test-Unseen and 25.83\% on AerialVLN-S Val-Seen.
+\item Ran \projectlink{navigation-platform}{hardware-in-the-loop tests} with a Jetson Orin NX on a stationary DJI M350 RTK and AirSim. Model inference ran at 14.61\,Hz and closed-loop decisions at 11.13\,Hz. \href{https://lightvln-aerial-navigation.warmgame4.chatgpt.site/}{Demo} \textbar{} \href{\CVCodeURL/LightVLN}{Code}
+\end{cvitems}
+\cventrygap
+\cvresearch{RUA for Aerial Navigation}{Language-guided navigation decisions}{Ongoing}
+\begin{cvitems}
+\item Align flight instructions with camera views and past actions in \projectlink{rua-platform}{OpenFly-E} to study when UAVs should turn at landmarks and slow down near their destination.
+\end{cvitems}
+\cventrygap
+\cvresearch{\mar{}: UAV Risk Assessment and Early Warning}{Multi-agent reasoning}{Ongoing}
+\begin{cvitems}
+\item Designed a \projectlink{multi-agent}{multi-agent system} to estimate risk from UAV motion while a language model checks flight permissions and route constraints. Deployed the 0.8B model on an RTX 4060 laptop for \projectlink{risk-platform}{real-time alerts}.
+\item The 4B model achieved 86.92\% macro-F1 offline on 8,921 annotated decisions across eight scenarios.
+\end{cvitems}
+\cventrygap
+\cvresearch{SQRCF-UAV: Streaming Radar--Camera Fusion}{3D UAV detection and velocity estimation}{Oct 2025 -- Jun 2026}
+\begin{cvitems}
+\item Propagated object queries across frames and achieved 88.44\% mAP offline. The \projectlink{stream-platform}{ROS 2 prototype} averaged 95\,ms per step on an RTX 4060 laptop.
+\end{cvitems}
+\cventrygap
+\cvresearch{SRCF-UAV: Sparse Radar-Camera Fusion for 3D UAV Detection}{Multimodal perception and dataset construction}{Jun 2024 -- Sep 2025}
+\begin{cvitems}
+\item Built a \projectlink{fusion-platform}{synchronized data collection platform} using 60\,GHz radar, an Azure Kinect DK and DJI D-RTK 3 for Phase I of HKUST(GZ)'s low-altitude economy project with Asmote.
+\item Released a \href{https://huggingface.co/datasets/mingmingmo/SRCF-UAV}{dataset} with over 20,000 UAV instances.
+\item Developed a \href{\CVCodeURL/SRCF-UAV}{sparse fusion detector} with up to 91.65\% mAP and inference as fast as 17\,ms.
+\end{cvitems}
+\cventrygap
+\cvresearch{UltraSnoop: Keystroke Localization via Smartphone-Based Ultrasonic Sonar}{Acoustic sensing}{Oct 2020 -- Oct 2022}
+\begin{cvitems}
+\item Located keystrokes with smartphone sonar without fixed placement or keyboard-specific training.
+\end{cvitems}
+
+\cvsection{Industry Experience}
+\cvrecord{NIO}{Beijing, China}{Speech Algorithms}{Jun 2022 -- May 2024}
+\begin{cvitems}
+\item Improved multichannel speech separation to raise wake-word detection by 5\%. Deployed echo suppression and audiovisual voice activity detection in the NIO ET5 2.2 release.
+\item Trained Qwen decoders for multilingual speech recognition.
+\end{cvitems}
+\cventrygap
+\cvrecord{Tencent AI Lab}{Shenzhen, China}{Speech Algorithm Intern}{May 2021 -- Nov 2021}
+\begin{cvitems}
+\item Improved speaker embeddings with SFace loss, mixture-of-experts models and dynamic pruning. Our team placed third in the VoxSRC 2021 speaker diarization track (Track 4).
+\end{cvitems}
+
+\cvsection{Research Skills}
+\begin{cvskills}
+Speech \& sensing & Speech enhancement, echo suppression and audiovisual voice activity detection.\\
+Computer vision & 3D detection, radar-camera fusion, mmWave radar and RTK positioning.\\
+LLMs \& navigation & Multimodal reasoning, supervised fine-tuning and vision-language navigation.\\
+Frameworks & PyTorch, LoRA, Jetson deployment and hardware-in-the-loop testing.
+\end{cvskills}
+\end{document}
