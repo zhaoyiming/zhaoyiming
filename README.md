@@ -1,6 +1,6 @@
 ## Yiming Zhao · 赵一鸣
 
-My research focuses on aerial vision-and-language navigation, radar–camera fusion for 3D UAV detection, and risk assessment in low-altitude airspace.
+My research focuses on low-altitude intelligence and embodied AI. I study multimodal perception, vision-and-language navigation, and autonomous decision-making for UAVs.
 
 **I am seeking postdoctoral positions and research internships in UAV autonomy, embodied AI, and related areas.**
 
@@ -8,9 +8,9 @@ My research focuses on aerial vision-and-language navigation, radar–camera fus
 
 ### Recent papers
 
-- **Oct 2026** · [LightVLN](https://arxiv.org/abs/2610.05024) · Preprint, submitted to ICRA 2027
-- **Oct 2026** · [Sensing in Low-altitude Wireless Networks](https://doi.org/10.1109/MCOM.001.2600143) · IEEE Communications Magazine
-- **Sep 2026** · [SRCF-UAV](https://doi.org/10.1109/ICRA57385.2026.11696672) · ICRA 2026, added to IEEE Xplore
-- **Sep 2026** · [SQRCF-UAV](https://zhaoyiming.github.io/research-cv/#sqrcf-paper) · Submitted to ICRA 2027
+- **Oct 2026** · [LightVLN](https://arxiv.org/abs/2610.05024) · Preprint, submitted to ICRA 2027 (CCF-B)
+- **Oct 2026** · [Sensing in Low-altitude Wireless Networks](https://doi.org/10.1109/MCOM.001.2600143) · IEEE Communications Magazine (2024 IF 8.2)
+- **Sep 2026** · [SRCF-UAV](https://doi.org/10.1109/ICRA57385.2026.11696672) · ICRA 2026 (CCF-B), added to IEEE Xplore
+- **Sep 2026** · [SQRCF-UAV](https://zhaoyiming.github.io/research-cv/#sqrcf-paper) · Submitted to ICRA 2027 (CCF-B)
 
 [All publications and manuscripts](https://zhaoyiming.github.io/research-cv/#publications) · [Research projects](https://zhaoyiming.github.io/research-cv/#research)
