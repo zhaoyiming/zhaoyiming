@@ -8,8 +8,9 @@
 \input{design}
 \begin{document}
 \hero{赵一鸣}{Yiming Zhao}{香港科技大学（广州）\sep 物联网学域博士研究生}
-{\textbf{具身智能}\sep 视觉语言导航、机载推理与动作规划\par
-\textbf{无人机低空智能}\sep 雷达与相机融合、无人机三维跟踪与飞行风险评估}
+{\textbf{具身智能}\sep 视觉语言导航、机载推理与机载部署\par
+\textbf{无人机低空智能}\sep 雷达与相机融合、无人机三维检测与飞行风险评估\par
+\textbf{大语言模型（LLM）}\sep RUA 与多智能体推理}
 {\href{\site zh.html}{科研主页}}
 \sect{教育经历}
 \rec{香港科技大学（广州）}{2024 年 9 月 -- 至今}
@@ -26,20 +27,23 @@
 \sect{学术服务}
 担任 IEEE Transactions on Wireless Communications（TWC）、AAAI 和 ICRA 审稿人。
 
-\newpage\fontsize{11}{16}\selectfont
+\newpage\fontsize{10.8}{14.6}\selectfont
 \sect{无人机低空智能}
 \work{SRCF-UAV \textnormal{\enspace\textperiodcentered\enspace}稀疏雷达与相机融合}{2024 年 6 月 -- 2025 年 9 月}
 {参与香港科技大学（广州）与智慧尘埃（Asmote）合作的低空经济项目一期，搭建基于 60 GHz 雷达、Azure Kinect DK 与 DJI D-RTK 3 的\href{\site zh.html\#fusion-platform}{同步采集平台}，发布含 2 万余个无人机实例的数据集。提出稀疏融合方法，ICRA 论文报告的最高 mAP 为 \textbf{91.65\%}，最低推理延迟为 \textbf{17\,ms}。\links{\href{\ghdata}{数据集}\sep\href{\github/SRCF-UAV}{代码与权重}}}
 \work{SQRCF-UAV \textnormal{\enspace\textperiodcentered\enspace}流式无人机三维检测}{2025 年 10 月 -- 2026 年 6 月}
 {跨帧传递目标查询，估计无人机的位置与速度。离线测试 mAP 为 \textbf{88.44\%}，\href{\site zh.html\#stream-platform}{ROS 2 实时检测平台}在 RTX 4060 笔记本上的平均系统延迟为 \textbf{95\,ms}。}
 \work{\mar{} \textnormal{\enspace\textperiodcentered\enspace}无人机风险评估与预警}{在研}
-{搭建\href{\site zh.html\#risk-platform}{实时监测与预警平台}，结合飞行轨迹、授权与任务要求判断风险。在 RTX 4060 笔记本上验证 0.8B 模型的在线预警能力。4B 模型在 8 种情境的 8,921 条标注决策上离线评测，宏平均 F1 为 \textbf{86.92\%}。}
+{搭建\href{\site zh.html\#risk-platform}{实时监测与预警平台}，在 RTX 4060 笔记本上部署 0.8B 模型。4B 模型在 8 种情境的 8,921 条标注决策上离线评测，宏平均 F1 为 \textbf{86.92\%}。}
 \sect{具身智能}
 \work{LightVLN \textnormal{\enspace\textperiodcentered\enspace}机载视觉语言导航}{2026 年 2 月 -- 至今}
 {设计基于 0.5B 语言骨干的导航策略，用 1 个视觉词元记录每帧历史观测，将当前视图从 256 个词元压缩到 32 个。在 OpenFly 的 Test-Seen 和 Test-Unseen 上，导航成功率分别达到 \textbf{50.93\%} 和 \textbf{36.14\%}，在 AerialVLN-S Val-Seen 上达到 25.83\%。\par
 在\href{\site zh.html\#navigation-platform}{机载硬件在环平台}上，静止的大疆 M350 RTK 搭载 Jetson Orin NX 运行模型，AirSim 执行仿真动作。推理频率为 14.61\,Hz，端到端决策更新频率为 \textbf{11.13\,Hz}。\links{\href{\lvsite}{项目演示}\sep\href{\github/LightVLN}{代码}}}
+\sect{大语言模型（LLM）}
 \work{RUA \textnormal{\enspace\textperiodcentered\enspace}无人机导航决策}{在研}
 {在 \href{\site zh.html\#rua-platform}{OpenFly-E 闭环仿真平台}上，利用 RUA 技术将分段指令与机载画面、历史动作对齐，研究经过地标时的转向时机与接近终点时的减速策略。}
+\work{\href{\site zh.html\#multi-agent}{多智能体推理} \textnormal{\enspace\textperiodcentered\enspace}\mar{}}{在研}
+{设计多个智能体，根据运动线索判断飞行行为和初始风险。大语言模型结合授权、航线限制与近期事件异步复核风险，其他智能体同时处理后续画面。}
 \sect{其他研究与行业经历}
 \work{UltraSnoop \textnormal{\enspace\textperiodcentered\enspace}超声声学感知}{2020 年 10 月 -- 2022 年 10 月}
 {利用手机发出的超声啁啾信号及其反射信号定位按键，无需针对键盘训练模型或固定手机位置。}

@@ -32,11 +32,13 @@ def build(zh):
     title=name+' · '+t('Academic CV','学术简历')
     interests = {
         'embodied-ai': (t('Embodied AI', '具身智能'),
-                        t('Vision-and-language navigation, onboard inference and action planning.',
-                          '视觉语言导航、机载推理与动作规划。')),
+                        t('Vision-and-language navigation, onboard inference, and onboard deployment.',
+                          '视觉语言导航、机载推理与机载部署。')),
         'low-altitude': (t('Low-altitude UAV intelligence', '无人机低空智能'),
-                         t('Radar–camera fusion, 3D UAV tracking and flight risk assessment.',
-                           '雷达与相机融合、无人机三维跟踪与飞行风险评估。')),
+                         t('Radar–camera fusion, 3D UAV detection, and flight risk assessment.',
+                           '雷达与相机融合、无人机三维检测与飞行风险评估。')),
+        'llm': (t('LLM', '大语言模型（LLM）'),
+                t('RUA and multi-agent reasoning.', 'RUA 与多智能体推理。')),
     }
     bio=' '.join(f'{area} · {focus}' for area,focus in interests.values())
     introduction=''.join(f'<div><a href="#{key}">{area}</a><p>{focus}</p></div>'
@@ -76,11 +78,18 @@ def build(zh):
            'LightVLN 用紧凑的视觉记忆执行自然语言飞行指令。每帧历史画面只保留一个词元，当前视图从 256 个词元压缩到 32 个。'),
          [('11.13 Hz',t('Closed-loop decision rate','闭环决策频率')),('36.14%',t('OpenFly unseen success rate','OpenFly 未见场景成功率'))],
          [(papers[5][2],'arXiv'),(github+'/LightVLN',t('Code','代码')),(demo,t('Project','项目主页')),(demo+'#onboard',t('Onboard setup','机载平台'))]),
+      ]),
+      ('llm', [
         ('RUA','rua',t('Navigation decisions for UAVs','无人机导航决策'),
          t('I use RUA to match each part of a flight instruction to the drone’s camera view and past actions. My focus is on timing the turn at a landmark and slowing down early enough to stop at the destination.',
            '我用 RUA 技术将分段飞行指令与机载画面、历史动作对齐，研究无人机如何在经过地标时准确转向，并在接近目标时及时减速，避免飞过终点。'),
          [(t('Turning','转向'),t('When to change course','判断转弯时机')),(t('Stopping','停止'),t('When to slow down','判断减速时机'))],
-         [])
+         []),
+        (t('Multi-agent reasoning','多智能体推理'),'multi-agent',t('H²MAR for UAV alerts','H²MAR 无人机预警'),
+         t('In H²MAR, six agents extract cues such as distance and closing speed from 3D detections. Two agents use these cues to classify flight behavior and estimate the initial risk.',
+           '在 H²MAR 中，六个感知智能体从三维检测结果中提取距离、接近速度等线索。两个推理智能体利用这些线索，分别判断飞行行为和初始风险。'),
+         [(t('Motion','运动'),t('Estimate initial risk','估计初始风险')),(t('Context','情境'),t('Review flight constraints','复核飞行约束'))],
+         [('#risk-platform',t('View the alert platform','查看预警平台'))])
       ])
     ]
     # The RUA card illustrates the navigation task with a route from our LightVLN paper.
@@ -95,6 +104,9 @@ def build(zh):
                        t('LightVLN architecture and hardware-in-the-loop evaluation', '轻量导航模型与硬件在环闭环评测')),
         'rua': ('lightvln-route', 'LightVLN', 5,
                 t('Navigation example from LightVLN, from the library to the sports field', 'LightVLN 校园导航示例，从图书馆飞向运动场')),
+        'multi-agent': ('h2mar-agents', 'H²MAR', 2,
+                        t('H²MAR agents assess motion and use a language model to review risk in context',
+                          'H²MAR 多智能体推理框架，结合飞行行为分析与大语言模型的情境复核')),
     }
     platforms = {
         'fusion': (
@@ -128,6 +140,13 @@ def build(zh):
             [('rua-000.jpg',t('Street level','街面'),t('The first view along the street during a simulated flight','仿真起始视角，街道与路旁建筑')),
              ('rua-012.jpg',t('Above the roofs','楼顶上方'),t('The view over the roofs during the same flight','同一航线爬升后的城市天际线')),
              ('rua-027.jpg',t('Descent','下降后'),t('Near a building after the drone descends','同一航线下降后靠近建筑外墙的画面'))]),
+        'multi-agent': (
+            t('Asynchronous risk assessment','异步风险复核'),
+            t('A language agent checks recent events, flight permissions and route constraints while the other agents process new frames. The same trajectory can warrant a different alert if clearance changes.',
+              '大语言模型结合近期事件、飞行授权和航线限制复核风险。其间，其他智能体继续处理新画面。即使轨迹相同，授权变化也可能改变预警等级。'),
+            [('h2mar-timeline.png',t('H²MAR · Fig. 4 · Processing six frames','H²MAR · 图 4 · 连续六帧的处理时序'),
+              t('Detection and motion analysis continue while the language agent reviews the first frame',
+                '语言智能体复核首帧风险时，检测与运动分析仍在继续'))]),
     }
     sections = []
     for area_id, projects in groups:
@@ -157,9 +176,11 @@ def build(zh):
             </a>
             <dl>{facts}</dl>
           </div>
-          <h4>{project} <span>{headline}</span></h4><p>{desc}</p>
-          <div class="setup" id="{art}-platform"><h5>{platform}</h5><p>{setup}</p></div>
-          <div class="platform-gallery">{gallery}</div>{resources}
+          <div class="project-details">
+            <h4>{project} <span>{headline}</span></h4><p>{desc}</p>
+            <div class="setup" id="{art}-platform"><h5>{platform}</h5><p>{setup}</p></div>
+            <div class="platform-gallery">{gallery}</div>
+          </div>{resources}
         </article>''')
         sections.append(f'''<div class="theme">
         <h3 id="{area_id}">{interests[area_id][0]}</h3>

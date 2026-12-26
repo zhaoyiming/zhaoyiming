@@ -1,7 +1,8 @@
 # 赵一鸣 · Yiming Zhao
 
-- **[具身智能](https://zhaoyiming.github.io/research-cv/zh.html#embodied-ai)** · 视觉语言导航、机载推理与动作规划。
-- **[无人机低空智能](https://zhaoyiming.github.io/research-cv/zh.html#low-altitude)** · 雷达与相机融合、无人机三维跟踪与飞行风险评估。
+- **[具身智能](https://zhaoyiming.github.io/research-cv/zh.html#embodied-ai)** · 视觉语言导航、机载推理与机载部署。
+- **[无人机低空智能](https://zhaoyiming.github.io/research-cv/zh.html#low-altitude)** · 雷达与相机融合、无人机三维检测与飞行风险评估。
+- **[大语言模型（LLM）](https://zhaoyiming.github.io/research-cv/zh.html#llm)** · RUA 与多智能体推理。
 
 **目前正在寻找无人机自主系统、具身智能等方向的博士后岗位或科研实习机会。**
 

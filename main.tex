@@ -8,8 +8,9 @@
 \input{design}
 \begin{document}
 \hero{Yiming Zhao}{赵一鸣}{PhD student at The Hong Kong University of Science and Technology (Guangzhou)}
-{\textbf{Embodied AI}\sep Vision-and-language navigation, onboard inference and action planning.\par
-\textbf{Low-altitude UAV intelligence}\sep Radar-camera fusion, 3D UAV tracking and flight risk assessment.}
+{\textbf{Embodied AI}\sep Vision-and-language navigation, onboard inference, and onboard deployment.\par
+\textbf{Low-altitude UAV intelligence}\sep Radar-camera fusion, 3D UAV detection, and flight risk assessment.\par
+\textbf{LLM}\sep RUA and multi-agent reasoning.}
 {\href{\site}{Academic homepage}}
 \sect{Education}
 \rec{The Hong Kong University of Science and Technology (Guangzhou)}{Sep 2024 -- present}
@@ -26,20 +27,23 @@ Guangdong Provincial Key Laboratory of Integrated Communication, Sensing and Com
 \sect{Academic service}
 Reviewer for \textit{IEEE Transactions on Wireless Communications} (TWC), AAAI and ICRA.
 
-\newpage\fontsize{11}{14.6}\selectfont
+\newpage\fontsize{10.8}{13.5}\selectfont
 \sect{Low-altitude UAV intelligence}
 \work{SRCF-UAV \textnormal{\enspace\textperiodcentered\enspace}Sparse radar-camera fusion}{Jun 2024 -- Sep 2025}
 {Built a \href{\site\#fusion-platform}{synchronized data collection platform} using 60\,GHz radar, an Azure Kinect DK camera and DJI D-RTK 3 for Phase I of HKUST(GZ)'s low-altitude economy project with Asmote. Released a dataset with over 20,000 UAV instances and developed a sparse fusion detector. The ICRA paper reports up to \textbf{91.65\% mAP} and inference as fast as \textbf{17\,ms}. \links{\href{\ghdata}{Dataset}\sep\href{\github/SRCF-UAV}{Code and weights}}}
 \work{SQRCF-UAV \textnormal{\enspace\textperiodcentered\enspace}Streaming 3D UAV detection}{Oct 2025 -- Jun 2026}
 {Propagated object queries across frames to estimate UAV position and velocity. Achieved \textbf{88.44\% mAP} offline. The \href{\site\#stream-platform}{ROS 2 prototype} averaged \textbf{95\,ms} per step on an RTX 4060 laptop.}
 \work{\mar{} \textnormal{\enspace\textperiodcentered\enspace}UAV risk assessment and early warning}{Ongoing research}
-{Developed a \href{\site\#risk-platform}{real-time monitoring platform} that combines motion analysis with flight permissions and mission context. Tested the 0.8B model online on an RTX 4060 laptop. The 4B model achieved \textbf{86.92\% macro-F1} offline on 8,921 annotated decisions across eight scenarios.}
+{Deployed the 0.8B model on an RTX 4060 laptop for \href{\site\#risk-platform}{real-time UAV alerts}. The 4B model achieved \textbf{86.92\% \mbox{macro-F1}} offline on 8,921 annotated decisions across eight scenarios.}
 \sect{Embodied AI}
 \work{LightVLN \textnormal{\enspace\textperiodcentered\enspace}Onboard vision-and-language navigation}{Feb 2026 -- present}
 {Designed a policy that encodes each past view in one token and compresses the current view from 256 to 32 tokens. With a 0.5B language backbone, it achieved \textbf{50.93\%} success on OpenFly Test-Seen, \textbf{36.14\%} on Test-Unseen and 25.83\% on AerialVLN-S Val-Seen.\par
 {\href{\site\#navigation-platform}{Hardware-in-the-loop tests}} paired a stationary DJI M350 RTK and Jetson Orin NX with AirSim. Inference ran at 14.61\,Hz and closed-loop decisions at \textbf{11.13\,Hz}. \links{\href{\lvsite}{Demo}\sep\href{\github/LightVLN}{Code}}}
+\sect{LLM}
 \work{RUA \textnormal{\enspace\textperiodcentered\enspace}Decision-making for aerial navigation}{Ongoing research}
-{In \href{\site\#rua-platform}{OpenFly-E closed-loop simulations}, I use RUA to align flight instructions with camera views and past actions. I study when to turn at landmarks and when to slow down near the destination.}
+{In \href{\site\#rua-platform}{OpenFly-E closed-loop simulations}, I use RUA to align instructions with camera views and prior actions to study when to turn at landmarks and slow down near the destination.}
+\work{\href{\site\#multi-agent}{Multi-agent reasoning} \textnormal{\enspace\textperiodcentered\enspace}\mar{}}{Ongoing research}
+{Designed agents that classify UAV behavior and estimate risk from motion. A language model checks flight permissions, route constraints and recent events while the other agents process new frames.}
 \sect{Other research and industry experience}
 \work{UltraSnoop \textnormal{\enspace\textperiodcentered\enspace}Ultrasonic sensing}{Oct 2020 -- Oct 2022}
 {Located keystrokes with phone-based sonar without fixed placement or keyboard-specific training.}
