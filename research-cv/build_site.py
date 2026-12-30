@@ -71,11 +71,6 @@ def build(zh):
            '我将雷达与相机融合从单帧检测扩展到连续观测。模型在相邻帧间传递目标查询，持续更新无人机的位置与速度。'),
          [('88.44%',t('Offline mAP','离线 mAP')),('95 ms',t('Mean system latency','平均系统延迟'))],
          [('#sqrcf-paper',t('Submitted manuscript','在投稿件'))]),
-        ('H²MAR','risk',t('Flight risk assessment','飞行风险评估'),
-         t('H²MAR uses multi-agent reasoning to assess flight risk. Agents estimate risk from UAV motion while a language model checks flight permissions and route constraints.',
-           'H²MAR 通过多智能体推理评估飞行风险。多个智能体根据目标运动判断飞行行为和初始风险，大语言模型则结合飞行授权和航线限制异步复核。'),
-         [('8,921',t('Annotated decisions','标注决策')),('86.92%',t('Offline macro-F1 (4B)','离线宏平均 F1（4B）'))],
-         [('#contact',t('Discuss this work','交流在研工作'))])
       ]),
       ('embodied-ai', t('Embodied AI and aerial navigation','具身智能与无人机导航'), [
         ('LightVLN','navigation',t('Onboard vision-and-language navigation','机载视觉语言导航'),
@@ -96,22 +91,11 @@ def build(zh):
                    t('Radar and camera fusion for 3D UAV detection', '雷达与相机融合的无人机三维检测框架')),
         'stream': ('sqrcf-system', 'SQRCF-UAV', 1,
                    t('Object queries across successive frames', '跨帧传递目标查询的流式检测框架')),
-        'risk': ('h2mar-overview', 'H²MAR', 1,
-                 t('Risk assessment across a gap in UAV detections', '无人机短暂漏检前后的风险评估')),
         'navigation': ('lightvln-overview', 'LightVLN', 1,
                        t('LightVLN architecture and hardware-in-the-loop evaluation', '轻量导航模型与硬件在环闭环评测')),
         'rua': ('lightvln-route', 'LightVLN', 5,
                 t('Navigation example from LightVLN, from the library to the sports field', 'LightVLN 校园导航示例，从图书馆飞向运动场')),
     }
-    # Both diagrams belong to the same H²MAR project as the monitoring platform.
-    risk_diagrams = [
-        ('figures/h2mar-agents.png', 2, t('Multi-agent framework','多智能体框架'),
-         t('Six agents extract motion cues from 3D detections. Two more classify flight behavior and estimate risk. A language model reviews the result in context.',
-           '六个感知智能体从三维检测结果中提取运动线索，两个推理智能体分别判断飞行行为和初始风险，再由大语言模型结合飞行条件复核。')),
-        ('platforms/h2mar-timeline.png', 4, t('Processing timeline','处理时序'),
-         t('Detection and motion analysis continue while the language model reviews the first frame.',
-           '大语言模型复核首帧风险时，检测与运动分析仍在继续。')),
-    ]
     platforms = {
         'fusion': (
             t('Synchronized data collection','多传感器同步采集平台'),
@@ -125,12 +109,6 @@ def build(zh):
               'ROS 2 同步雷达点云与图像，搭载 RTX 4060 的笔记本实时推理，显示三维检测框与速度估计。'),
             [('sqrcf-field.webp',t('Hardware','外场设备'),t('Outdoor deployment with two UAVs and a laptop','在线检测设备与两款实测无人机')),
              ('sqrcf-ros.png',t('Live view','实时界面'),t('ROS 2 input streams, 3D estimates, camera overlay and bird’s-eye view','实时点云与图像输入、三维位置与速度估计、检测框与俯视图'))]),
-        'risk': (
-            t('Real-time monitoring and alerts','实时监测与预警平台'),
-            t('On an RTX 4060 laptop, H²MAR-0.8B updates motion risk while a second process checks the flight context. The 4B score above is from offline tests.',
-              'H²MAR-0.8B 在 RTX 4060 笔记本上实时更新运动风险，并异步复核飞行上下文。上方 4B 成绩来自离线评测。'),
-            [('h2mar-field.webp',t('Monitoring station','监测现场'),t('Field station with a radar, camera and inference laptop','外场的毫米波雷达、相机和推理设备')),
-             ('h2mar-console.png',t('Alert console','预警界面'),t('Flight replay showing the aircraft track, protected zone, and two risk estimates','监测回放中的无人机轨迹、保护区与两路风险判断'))]),
         'navigation': (
             t('Onboard hardware-in-the-loop platform','机载硬件在环平台'),
             t('A Jetson Orin NX on a stationary DJI M350 RTK runs the policy. AirSim executes its decisions in a reconstructed campus and returns the next camera view.',
@@ -152,15 +130,6 @@ def build(zh):
             facts=''.join(f'<div><dt>{caption}</dt><dd>{val}</dd></div>' for val,caption in metrics)
             actions=''.join(link(u,n) for u,n in urls)
             heading_id = resource_id = ''
-            if art=='risk':
-                # Preserve the anchors in previously downloaded CVs.
-                heading_id = ' id="multi-agent"'
-                resource_id = ' id="multi-agent-platform"'
-                actions = ''.join(
-                    f'<a class="diagram" href="assets/{path}" aria-haspopup="dialog" '
-                    f'data-title="{project} · {t("Fig.","图")} {num} · {label}" '
-                    f'data-description="{escape(description)}">{label}</a>'
-                    for path,num,label,description in risk_diagrams) + actions
             if art=='navigation':
                 actions+=video
             filename,source,number,alt=figures[art]
@@ -282,7 +251,7 @@ def build(zh):
 <section id="research"><div class="wrap">
   <div class="project-heading" id="llm">
     <h2>{t('Research projects and platforms','研究项目与实验平台')}</h2>
-    <div class="links"><a href="#rua">RUA</a><a href="#multi-agent">H²MAR · {t('Multi-agent reasoning','多智能体推理')}</a></div>
+    <div class="links"><a href="#rua">RUA</a></div>
   </div>
   {''.join(sections)}
 </div></section>
